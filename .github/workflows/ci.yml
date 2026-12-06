@@ -1,0 +1,39 @@
+name: Verify Lean 4.36.0 and Zero-Float Python Suite
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ 'v*' ]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install elan & Lean 4.36.0
+        run: |
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+
+      - name: Build 18-theorem Lean 4.36.0 library & audit axioms
+        run: |
+          lake build
+          lake env lean -DwarningAsError=true lean/AuditAxioms.lean > /tmp/audit.txt
+          cat /tmp/audit.txt
+          ! grep -E "sorryAx|ofReduceBool" /tmp/audit.txt
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install pytest
+        run: pip install pytest
+
+      - name: Run AST-audited zero-float verifier and 6 adversarial pytest suites
+        run: |
+          python scripts/verify_condorcet_padic_v2.py
+          pytest -v

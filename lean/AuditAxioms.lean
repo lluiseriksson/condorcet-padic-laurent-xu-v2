@@ -1,0 +1,24 @@
+/-
+  AuditAxioms.lean — Exact axiom audit for all 18 public theorems of CondorcetPadic (v2)
+-/
+
+import CondorcetPadic
+
+#print axioms CondorcetPadic.thm01_hadamard_det_bounds_m2_to_m5
+#print axioms CondorcetPadic.thm02_dirichlet_multiplicity_symmetry_and_sum
+#print axioms CondorcetPadic.thm03_kummer_bound_dominates_v1_and_simplex
+#print axioms CondorcetPadic.thm04_k5_k6_k7_crt_prime_cuts
+#print axioms CondorcetPadic.thm05_crt_uniqueness_and_multinomial_balance
+#print axioms CondorcetPadic.thm06_f2_low_weight_cokernel_det_zero
+#print axioms CondorcetPadic.thm07_f3_zero_opponent_cokernel_det_zero
+#print axioms CondorcetPadic.thm08_yplus_yminus_exact_adjugate_and_rank1
+#print axioms CondorcetPadic.thm09_f2_f3_cokernel_weights_and_prefactor_sign
+#print axioms CondorcetPadic.thm10_legendre_v3_and_v2_identities
+#print axioms CondorcetPadic.thm11_digitSum_subadditive_and_kummer_two_adic
+#print axioms CondorcetPadic.thm12_legendre_strict_uniqueness_criterion
+#print axioms CondorcetPadic.thm13_all_K_ge_9_infinite_uniqueness
+#print axioms CondorcetPadic.thm14_k5_k6_k7_exact_v3_and_k8_boundary
+#print axioms CondorcetPadic.thm15_profile_kummer_sharpness_asym_tier
+#print axioms CondorcetPadic.thm16_universal_tangent_sign_moment_reductions
+#print axioms CondorcetPadic.thm17_m5_explicit_det5_interior_basis
+#print axioms CondorcetPadic.thm18_m3_two_det2_bases_and_m2_unimodular

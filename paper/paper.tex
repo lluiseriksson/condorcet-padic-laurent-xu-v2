@@ -1,0 +1,593 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{microtype}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black,
+  pdftitle={Rank-1 Kummer Perturbation Theory, Exact All-K 3-Adic Valuation Law, Universal 2-Adic Frobenius-Kummer Sharpening, and Multi-Opponent Tangent-Number Prime Suppression for Continuous IAC Condorcet Probabilities},
+  pdfauthor={Lluis Eriksson}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\calO}{\mathcal{O}}
+\newcommand{\calB}{\mathcal{B}}
+\newcommand{\bfM}{\mathbf{M}_4}
+\newcommand{\bfMm}{\mathbf{M}_m}
+\newcommand{\bfA}{\mathbf{A}}
+\newcommand{\denom}{\operatorname{denom}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\cone}{\operatorname{cone}}
+\newcommand{\Qpur}{\Q_p^{\mathrm{ur}}}
+\newcommand{\code}[1]{{\footnotesize\texttt{#1}}}
+\emergencystretch=3em
+\sloppy
+
+\title{\textbf{Rank-1 Kummer Perturbation Theory, Exact All-$K$ $3$-Adic Valuation Law, Universal $2$-Adic Frobenius--Kummer Sharpening, and Multi-Opponent Tangent-Number Prime Suppression for Continuous IAC Condorcet Probabilities}}
+
+\author{Lluis Eriksson\\
+\small Independent Researcher, \"Ostersund, Sweden\\
+\small \texttt{editor@airr.science}}
+
+\date{December 6, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $I_{K,m}$ denote the exact rational probability that a fixed candidate defeats $m$ specified opponents pairwise in a $K$-candidate continuous Impartial Anonymous Culture (IAC) election ($K \ge m + 1$). For $m = 4$ ($K \ge 5$, $M \coloneqq K!/120$), the simplex-triangulation bound $\denom(I_{K,4}) \mid 12^{K!-1}$ requires $43$ sixty-one-bit primes for Chinese Remainder Theorem (CRT) reconstruction at $K = 6$, while the per-basis $p$-adic Laurent--Xu bound $2^{180M-4} 3^{48M-4}$ of version~1 left unexplained residual exponent gaps of $(7,6)$ at $K=5$ and $(11,11)$ at $K=6$ and relied on external benchmark data for $3$-adic isolation.
+
+In this substantially expanded version~2, we completely resolve the $3$-adic denominator problem from first principles by discovering a \emph{Rank-1 Kummer Perturbation mechanism} inside individual basis generating functions. Because every $|\det A_Y| = 3$ basis $Y$ of the constraint matrix $\bfM$ has rank-$1$ adjugate $\operatorname{adj}(A_Y) \bmod 3 = \tilde{u}_Y w_Y^T$ with full-support left factor $\tilde{u}_Y \in (\F_3^\times)^5$ and \emph{zero} non-basis $\F_3$-orthogonal columns, its entire coalesced multivariate generating function collapses into $\calO[[L_Y(u), 3u_1, \dots, 3u_5]]$. Combining this rank-$1$ collapse with Legendre's factorial identity and Kummer's carry theorem, we prove \emph{unconditionally} (without reference to any external computation):
+\begin{enumerate}
+\item \textbf{Exact all-$K$ $3$-adic valuation law and leading residue ($K \ge 5$, $K \ne 8$):} For every integer $K \in \{5, 6, 7\} \cup \{K \ge 9\}$,
+\[
+v_3\bigl(\denom(I_{K,4})\bigr) = \frac{2}{5} K! - 4 - v_3\!\left(\binom{48M-5}{6M-1,\, 6M-1,\, 6M-1,\, 6M-1,\, 24M-1}\right),
+\]
+and $3^{v_3(\denom(I_{K,4}))}\, I_{K,4} \equiv 2\,\mu_3(M) \not\equiv 0 \pmod 3$, where $\mu_3(M)$ is the $3$-free part of the multinomial coefficient modulo~$3$. This closes the entire $3$-adic gap to \emph{zero} at $K=5$ ($v_3 = 38$, residue $1 \bmod 3$) and $K=6$ ($v_3 = 273$, residue $2 \bmod 3$, blindly matching the external $420$-digit numerator of $I_{6,4}$), yields the exact unconditional prediction $v_3(\denom(I_{7,4})) = 2{,}003$ (residue $2 \bmod 3$), and proves exactness for all $K \ge 9$ via exponential Legendre dominance ($3^{v_3(K!)} - 4 > 2\operatorname{digits}_3(K!)$). At the unique Legendre boundary exception $K = 8$ ($48M - 9 = 16{,}119 = 3^4 \cdot 199$), we still obtain the unconditional upper bound $v_3(\denom(I_{8,4})) \le 16{,}101$.
+\item \textbf{Universal $2$-adic Frobenius--Kummer sharpening:} Across all $384$ bases in the leading $|\det|=2$, $|w_{\mathrm{opp}}|=3$ stratum (partitioned into Subcase~A, $128$ bases, and Subcase~B, $256$ bases), even-multiplicity Frobenius lifting together with $2$-adic Kummer carries forces an unconditional $+2$-bit gain for every $K \ge 5$, yielding $\denom(I_{K,4}) \mid Q_{\mathrm{v2}}(K) \coloneqq 2^{180M-6} \cdot 3^{48M-4-\kappa_3(M)}$. At $K = 6$, $Q_{\mathrm{v2}}(6) = 2^{1074} 3^{273} < (2^{61}-1)^{25}$ compresses $12^{719}$ by $2^{364} 3^{446} > 10^{322}$ and cuts $61$-bit CRT primes from $43$ (simplex) and $26$ (v1) to $\mathbf{25}$.
+\item \textbf{Independent 4D Cauchy residue verification and multi-opponent prime suppression:} We give a complete self-contained proof of the coalesced Laurent--Xu identity (including polynomial wall extension to $x_4$), independently validate three Dirichlet profiles ($\boldsymbol{\beta}_{\mathrm{unit}}$, $\boldsymbol{\beta}_{\mathrm{asym}}$, and a new profile $\boldsymbol{\beta}_{\mathrm{tier}}$ achieving exact $v_3 = 5 = 6 - 1$) via a zero-float $4$-dimensional Cauchy residue integrator in $\Q(i)$ that uses no Laurent--Xu bases or shifts, classify $\mathbf{M}_2$ and $\mathbf{M}_3$, exhibit an explicit strictly interior $|\det|=5$ basis of $\mathbf{M}_5$, and prove via $F_{\mathrm{odd}}(t) = \tanh(t) F_{\mathrm{even}}(t)$ that tangent-number sign-moment reduction annihilates $v_5(\denom(I_{K,5})) = 0$ for all $K \ge 6$.
+\end{enumerate}
+Eighteen standalone zero-Mathlib Lean~4.36.0 theorems (including matrix-level $\det_5 = 0$ proofs, universal Legendre and $2$-adic Kummer theorems, and the infinite $K \ge 9$ proof) and a $17{,}151$-node AST-audited zero-float Python suite with $5{,}208$ exact assertions and $6/6$ adversarial pytest suites verify all discrete, algebraic, and computational pillars.
+\end{abstract}
+
+\section{Introduction and Main Results}\label{sec:intro}
+
+Under the continuous \emph{Impartial Anonymous Culture} (IAC) model of social choice theory \cite{GehrleinFishburn1976,Gehrlein2002,WilsonPritchard2007,Lepelley2008,Schurmann2013}, a $K$-candidate electorate is represented by a vector $u = (u_\pi)_{\pi \in S_K}$ drawn uniformly from the standard $(K!-1)$-dimensional simplex $\Delta_{K!-1} = \{u \in \R_{\ge 0}^{K!} : \sum_{\pi \in S_K} u_\pi = 1\}$. For $1 \le m \le K - 1$, let $I_{K,m}$ be the exact rational probability that a fixed candidate $c_0$ defeats $m$ specified opponents $c_1, \dots, c_m$ in pairwise majority comparisons; then $W_K \coloneqq I_{K, K-1}$ is the probability that $c_0$ is the Condorcet winner, and $L_K \coloneqq 1 - K W_K$ is the probability of the Condorcet paradox.
+
+For $K = 6$, sign-moment symmetry reduces $L_6$ directly to $I_{6,2}$ and $I_{6,4}$ via $L_6 = 15(I_{6,2} - I_{6,4}) - 2$. Modular computation of $I_{6,4}$ via truncated-power basis sums \cite{DumitruIchim2026} relied on a simplex-triangulation denominator bound $\denom(I_{K,4}) \mid Q_{\mathrm{simp}}(K) \coloneqq 12^{K!-1} = 2^{240M-2} 3^{120M-1}$ (where $M \coloneqq K!/120$), which spans $776$ decimal digits at $K = 6$ and requires $43$ sixty-one-bit primes for Chinese Remainder Theorem (CRT) rational reconstruction.
+
+In version~1 of this work, we developed a per-basis $p$-adic Laurent--Xu framework over the ring of integers $\calO$ of $\Qpur$, proving the Hadamard bound $|\det A_Y| \le 3$ and a complete $\F_2$/$\F_3$-cokernel classification that lowered the universal envelope to $Q_{\mathrm{v1}}(K) = 2^{180M-4} 3^{48M-4}$ ($26$ primes at $K = 6$). However, version~1 left open two fundamental mathematical problems: (i) why the true reduced denominators at $K = 5$ ($2^{169} 3^{38}$) and $K = 6$ ($2^{1065} 3^{273}$) lay strictly below $Q_{\mathrm{v1}}(K)$ by gaps of $(7,6)$ and $(11,11)$ respectively—which version~1 conjectured to arise from inter-basis cancellation—and (ii) whether $3$-adic dominance of the two $S_4$-invariant simplices $Y_\pm$ could be established \emph{unconditionally} without citing an externally computed value of $v_3(\denom(I_{6,4}))$.
+
+\paragraph{Key discovery of version~2.}
+Contrary to the inter-basis cancellation conjecture of version~1, the entire $3$-adic gap—$6$ trits at $K = 5$ and $11$ trits at $K = 6$—occurs \emph{inside each individual basis $Y_+$ and $Y_-$}. Rewriting the coalesced Laurent--Xu sum for a basis $Y$ as a single multivariate monomial extraction (Proposition~\ref{prop:gf-reformulation}) reveals that whenever $|\det A_Y| = p$, the adjugate $\operatorname{adj}(A_Y) \bmod p = \tilde{u}_Y w_Y^T$ has \emph{rank~$1$}. For every $|\det A_Y| = 3$ basis of $\bfM$, all $15$ non-basis columns are non-orthogonal to $w_Y$ modulo~$3$, collapsing the entire $16$-factor product modulo~$3$ into a univariate function of the single linear form $L_Y(u) = \sum_{i=1}^5 \tilde{u}_{Y,i} u_i$, perturbed only by $3 \calO[u]$. Applying Kummer's carry theorem \cite{Kummer1852} and Legendre's factorial identity yields an exact $p$-adic valuation gain $\kappa_3(M)$—and whenever the unperturbed ($b=0$) minimizer is strictly unique, the shift parameter $\Lambda(c)$ cancels identically modulo~$3$, giving an \emph{unconditional exact formula} for $v_3(\denom(I_{K,4}))$ and its leading residue modulo~$3$ for every $K \ge 5$, $K \ne 8$!
+
+\begin{theorem}[Rank-1 Kummer Perturbation Bound and Exact All-$K$ $3$-Adic Law]\label{thm:main-kummer}
+For every integer $K \ge 5$, set $M \coloneqq K!/120 \in \Z_{\ge 1}$, $A(M) \coloneqq 48M - 5$, and define the pure $3$-adic Kummer exponent
+\begin{equation}\label{eq:k3-def}
+\begin{aligned}
+\kappa_3^{\mathrm{pure}}(M) &\coloneqq v_3\!\left(\binom{48M - 5}{6M - 1,\, 6M - 1,\, 6M - 1,\, 6M - 1,\, 24M - 1}\right) \\
+&= \frac{4\,s_3(6M-1) + s_3(24M-1) - s_3(48M-5)}{2},
+\end{aligned}
+\end{equation}
+and the Rank-1 Kummer perturbation exponent
+\begin{equation}\label{eq:kappa-def}
+\kappa_3(M) \coloneqq \min_{\substack{0 \le b_1,\dots,b_4 \le 6M-1 \\ 0 \le b_5 \le 24M-1}} \left[ \sum_{i=1}^5 b_i + v_3\!\left(\binom{48M - 5 - \sum_{i=1}^5 b_i}{6M - 1 - b_1, \dots, 24M - 1 - b_5}\right) \right].
+\end{equation}
+\begin{enumerate}
+\item \emph{(Universal sharpened envelope.)} For every $K \ge 5$, no prime $p \ge 5$ divides $\denom(I_{K,4})$, and
+\begin{equation}\label{eq:q-v2}
+\denom(I_{K,4}) \;\Big|\; Q_{\mathrm{v2}}(K) \coloneqq 2^{180M - 6} \cdot 3^{48M - 4 - \kappa_3(M)}.
+\end{equation}
+At $K = 6$ ($M = 6$, $\kappa_3(6) = 11$), $Q_{\mathrm{v2}}(6) = 2^{1074} 3^{273} < (2^{61}-1)^{25}$ compresses $12^{719}$ by $2^{364} 3^{446} > 10^{322}$ and reduces the number of $61$-bit CRT primes from $43$ (simplex) and $26$ (v1) to $\mathbf{25}$. At $K = 5$ ($M = 1$, $\kappa_3(1) = 6$), $Q_{\mathrm{v2}}(5) = 2^{174} 3^{38} < (2^{61}-1)^5$.
+\item \emph{(Unconditional exact all-$K$ $3$-adic valuation law for $K \ne 8$.)} For every $K \in \{5, 6, 7\} \cup \{K \in \Z : K \ge 9\}$, the unique minimizer in \eqref{eq:kappa-def} is $\mathbf{b} = \mathbf{0}$ (so $\kappa_3(M) = \kappa_3^{\mathrm{pure}}(M)$), and unconditionally
+\begin{equation}\label{eq:exact-v3-law}
+\begin{aligned}
+v_3\bigl(\denom(I_{K,4})\bigr) &= 48M - 4 - \kappa_3^{\mathrm{pure}}(M) \\
+&= \frac{2}{5}K! - 4 - v_3\!\left(\binom{\tfrac{2}{5}K!-5}{\tfrac{1}{20}K!-1,\,\tfrac{1}{20}K!-1,\,\tfrac{1}{20}K!-1,\,\tfrac{1}{20}K!-1,\,\tfrac{1}{5}K!-1}\right),
+\end{aligned}
+\end{equation}
+with exact leading $3$-adic residue
+\begin{equation}\label{eq:exact-mod3-residue}
+\begin{aligned}
+3^{v_3(\denom(I_{K,4}))}\, I_{K,4} &\;\equiv\; 2\,\mu_3(M) \not\equiv 0 \pmod 3, \\
+\mu_3(M) &\;\coloneqq\; \frac{\binom{48M-5}{6M-1,\, 6M-1,\, 6M-1,\, 6M-1,\, 24M-1}}{3^{\kappa_3^{\mathrm{pure}}(M)}} \bmod 3.
+\end{aligned}
+\end{equation}
+In particular, unconditionally:
+\[
+\begin{aligned}
+v_3(\denom(I_{5,4})) &= 38 \;\; (\text{res.\ } 1 \bmod 3), &
+v_3(\denom(I_{6,4})) &= 273 \;\; (\text{res.\ } 2 \bmod 3), \\
+v_3(\denom(I_{7,4})) &= 2{,}003 \;\; (\text{res.\ } 2 \bmod 3), &
+v_3(\denom(I_{9,4})) &= 145{,}117, \\
+v_3(\denom(I_{10,4})) &= 1{,}451{,}485,
+\end{aligned}
+\]
+and \eqref{eq:exact-v3-law} holds with zero gap for every $K \ge 9$.
+\item \emph{(Unique Legendre boundary exception $K = 8$.)} At $K = 8$ ($M = 336$, $A = 16{,}123$), the identity $48M - 9 = 16{,}119 = 3^4 \cdot 199$ creates a boundary tie at $|\mathbf{b}| = 5$ ($s_3(16118) + 16118 = s_3(16123) + 16123$), while still satisfying $\kappa_3(336) = \kappa_3^{\mathrm{pure}}(336) = 23$ and the unconditional upper bound $v_3(\denom(I_{8,4})) \le 16{,}101$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Hadamard Bound, $\F_p$-Cokernel Classification, and Subcase A/B Partition]\label{thm:cokernel}
+Let $\bfM \in \{0,1\}^{5\times 20}$ be the constraint matrix of $P_4$ (Definition~\ref{def:m4}), and let $A_Y$ be any nonsingular $5\times 5$ submatrix of $\bfM$ with $s$ slack columns.
+\begin{enumerate}
+\item \emph{(Hadamard bound.)} Always $|\det A_Y| \le 3$; $|\det A_Y| = 3 \implies s = 0$; and $|\det A_Y| = 2 \implies s \le 1$.
+\item \emph{($\F_2$-cokernel classification and Subcase A/B structure.)} If $|\det A_Y| = 2$, the cokernel line $w \in \F_2^5 \setminus \{0\}$ spanning $\ker(A_Y^T \bmod 2)$ has opponent weight $|w_{\mathrm{opp}}| \in \{3,4\}$, partitioning all $448$ $|\det|=2$ bases into three per-basis strata: $|w_{\mathrm{opp}}|=3$ ($8$ lines, $384$ bases, $280$ feasible, $40$ strictly interior, $E_2 = 180M - 4$); $w = (0,1,1,1,1)$ ($32$ bases, all feasible, $E_2 = 72M - 4$); and $w = (1,1,1,1,1)$ ($32$ bases, all feasible, $E_2 = 48M - 4$). Furthermore, the $384$ leading-stratum bases partition cleanly into:
+\begin{itemize}
+\item \emph{Subcase~A ($128$ bases, $88$ feasible):} the unique $\F_2$-orthogonal slack $B_0$ lies in $Y$; all $4$ non-basis orthogonal columns are subsets (even multiplicity), and all $4$ subset columns of $Y$ lie in $\operatorname{supp}(u_Y)$;
+\item \emph{Subcase~B ($256$ bases, $192$ feasible):} $B_0 \notin Y$, all $5$ columns of $Y$ are subsets with $|\operatorname{supp}(u_Y)| = 4$, and $A_Y^{-1} a_{B_0} \bmod 2$ has support on exactly one on-support and one off-support coordinate.
+\end{itemize}
+\item \emph{($\F_3$-cokernel bijection and zero-orthogonal rank-$1$ property.)} The map $Y \mapsto \ker(A_Y^T \bmod 3)$ is a bijection between all $16$ bases with $|\det A_Y| = 3$ and $16$ distinct lines in $\mathbb{P}(\F_3^5)$ with $w_1,w_2,w_3,w_4 \in \{\pm 1\}$. Every one of these $16$ bases is strictly interior ($A_Y^{-1} x_4 > 0$), has \emph{zero} non-basis $\F_3$-orthogonal columns, and has full-support left factor $\tilde{u}_Y \in (\F_3^\times)^5$, forming three $(S_4 \times \Z_2)$-orbits: $Y_\pm$ ($2$ bases, $E_3 = 48M-4$), $3$-vs-$1$ ($8$ bases, $E_3 = 42M-4$), and $2$-vs-$2$ ($6$ bases, $E_3 = 28M-4$).
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Multi-Opponent Prime Envelope and Universal Odd-$m$ Tangent-Number Suppression]\label{thm:multi-opponent}
+Let $\bfMm \in \{0,1\}^{(m+1)\times (2^m + m)}$ be the $m$-opponent IAC constraint matrix ($K \ge m + 1$, $M_m \coloneqq K!/(m+1)!$).
+\begin{enumerate}
+\item \emph{($m = 2$ and $m = 3$.)} $\mathbf{M}_2$ is totally unimodular ($16$ nonsingular, $11$ feasible, $3$ strictly interior bases; $E_2 = 6M_2 - 1$, $\denom(I_{K,2}) \mid 2^{K!-1}$). $\mathbf{M}_3$ has $208$ unimodular bases and exactly $2$ bases $T_\pm$ with $|\det| = 2$ ($150$ feasible, $6$ strictly interior; $E_2 = 36M_3 - 4$), excluding all odd primes from $\denom(I_{K,3})$.
+\item \emph{($m = 5$ explicit $|\det|=5$ basis.)} By Ehlich's determinant bound \cite{Ehlich1964}, every $6\times 6$ submatrix of $\mathbf{M}_5$ satisfies $|\det A_Y| \le 5$, and this bound is attained by the explicit strictly interior basis
+\[
+Y^{(5)} = \bigl\{\emptyset,\, \{1,2\},\, \{1,3\},\, \{2,3,4\},\, \{2,3,5\},\, \{1,4,5\}\bigr\}, \qquad \det A_{Y^{(5)}} = 5,
+\]
+with $A_{Y^{(5)}}^{-1} x_5 = (\tfrac{1}{10}, \tfrac{1}{10}, \tfrac{1}{10}, \tfrac{1}{5}, \tfrac{1}{5}, \tfrac{3}{10})^T > 0$.
+\item \emph{(Universal odd-$m$ tangent-number prime suppression.)} For every $r \ge 0$ and every $K \ge 2r + 2$,
+\begin{equation}\label{eq:tangent-reduction}
+2^{2r+1}\, I_{K, 2r+1} \;=\; \sum_{j=0}^{r} (-1)^{r-j} \binom{2r+1}{2j}\, 2^{2j}\, T_{r-j+1}\, I_{K, 2j},
+\end{equation}
+where $T_n$ are the positive integer tangent numbers ($T_1 = 1, T_2 = 2, T_3 = 16, T_4 = 272, T_5 = 7936, \dots$; $\tanh(t) = \sum_{n \ge 1} (-1)^{n-1} T_n t^{2n-1}/(2n-1)!$). Consequently, for every odd prime $p$,
+\[
+v_p\bigl(\denom(I_{K, 2r+1})\bigr) \;\le\; \max_{1 \le j \le r} v_p\bigl(\denom(I_{K, 2j})\bigr).
+\]
+In particular, despite the existence of strictly interior $|\det| = 5$ bases in $\mathbf{M}_5$, we have $v_5(\denom(I_{K,5})) = 0$ identically for every $K \ge 6$.
+\end{enumerate}
+\end{theorem}
+
+\section{Dirichlet Aggregation and Complete Proof of the Coalesced Partial-Fraction Formula}\label{sec:dirichlet-xu}
+
+Fix $K \ge 5$, $M \coloneqq K!/120$, and $N \coloneqq K! - 1 = 120M - 1$. For each subset $A \subseteq \{1,2,3,4\}$, let $U_A \subset S_K$ be the set of strict rankings in which $c_0$ beats $c_j$ iff $j \in A$. Restricting $\pi \in U_A$ to $\{c_0, c_1, c_2, c_3, c_4\}$ places the $4-|A|$ opponents in $A^c$ above $c_0$ and the $|A|$ opponents in $A$ below $c_0$, giving Dirichlet multiplicities
+\[
+\beta_A(M) \coloneqq |U_A| = M \cdot |A|!\,(4 - |A|)!, \qquad \beta_{A^c}(M) = \beta_A(M), \qquad \sum_{A \subseteq \{1,2,3,4\}} \beta_A(M) = 120M = K!.
+\]
+
+\begin{definition}[Constraint matrix $\bfM$, multiset $\bfA$, and wall point $x_4$]\label{def:m4}
+Index the $16$ subsets $A \subseteq \{1,2,3,4\}$ by bitmask $0, \dots, 15$ ($m = \sum_{j \in A} 2^{j-1}$) and four slack indices by $16, 17, 18, 19$. Define $\bfM = [a_0 \;\cdots\; a_{19}] \in \{0,1\}^{5\times 20}$ by
+\[
+a_A \coloneqq \bigl(1, \mathbf{1}_{1 \in A}, \mathbf{1}_{2 \in A}, \mathbf{1}_{3 \in A}, \mathbf{1}_{4 \in A}\bigr)^T \quad (A \subseteq \{1,2,3,4\}), \qquad
+a_{15+j} \coloneqq e_{j+1} \quad (j \in \{1,2,3,4\}).
+\]
+Assign multiplicity $\beta_B = \beta_A(M)$ to subset column $a_A$ and $\beta_B = 1$ to slack column $e_{j+1}$, and let $\bfA$ be the multiset of $\sum_{B=0}^{19} \beta_B = 120M + 4 = N + 5$ columns. Set $x_4 \coloneqq (1, \tfrac{1}{2}, \tfrac{1}{2}, \tfrac{1}{2}, \tfrac{1}{2})^T \in \Q^5$.
+\end{definition}
+
+Recall the multivariate truncated power $T(x \mid \bfA)$ \cite{DahmenMicchelli1983,BrionVergne1997,Xu2011}, defined by $\int_{\R^5} f(x)\,T(x \mid \bfA)\,dx = \int_{\R_{\ge 0}^{N+5}} f(\bfA w)\,dw$ for all $f \in C_c(\R^5)$. Because $\langle (1,1,1,1,1)^T, a_B \rangle \ge 1$ for every $B$, $\cone(\bfM)$ is strictly pointed and every fiber $\mathcal{P}(x) = \{(y,z) \in \R_{\ge 0}^{20} : \bfM(y,z)^T = x\}$ is compact.
+
+\begin{proposition}[Truncated-power identity and continuity at $x_4$]\label{prop:truncated-continuity}
+For every $K \ge 5$ (and indeed for any positive integer multiplicity vector $\boldsymbol{\beta} = (\beta_0,\dots,\beta_{15},1,1,1,1)$ with $N = \sum_{B=0}^{19}\beta_B - 5$), $I(\boldsymbol{\beta}) = N!\, T(x_4 \mid \bfA)$, $x \mapsto T(x \mid \bfA)$ is continuous on a neighborhood of $x_4$, and $\mathcal{L}[T(\cdot \mid \bfA)](\xi) = \prod_{B=0}^{19} \langle \xi, a_B \rangle^{-\beta_B}$ for $\operatorname{Re}\langle \xi, a_B \rangle > 0$.
+\end{proposition}
+\begin{proof}
+By Dirichlet aggregation of $\mathrm{Unif}(\Delta_{K!-1})$ and reversal symmetry $A \mapsto A^c$, $I_{K,4}$ is the integral of $N! \prod_A y_A^{\beta_A-1}/(\beta_A-1)!$ over $\mathcal{P}(x_4)$. Solving $\bfM(y,z)^T = x$ via the identity basis $Y_0 = \{\emptyset, e_2, e_3, e_4, e_5\}$ ($A_{Y_0} = I_5$, Jacobian $1$) yields
+\begin{equation}\label{eq:explicit-chart}
+T(x \mid \bfA) = \int_{\R_{\ge 0}^{15}} \mathbf{1}_{\{y_\emptyset(x,y') \ge 0,\; z_j(x,y') \ge 0\;\forall j\}} \, \frac{y_\emptyset(x,y')^{\beta_\emptyset-1}}{(\beta_\emptyset-1)!} \prod_{A \ne \emptyset} \frac{y_A^{\beta_A-1}}{(\beta_A-1)!}\,dy',
+\end{equation}
+where $y_\emptyset(x,y') = x_0 - \sum_{A\ne\emptyset} y_A$ and $z_j(x,y') = x_j - \sum_{A\ni j} y_A$. For $\|x - x_4\|_\infty < \tfrac{1}{4}$, the indicator restricts $y'$ to $[0, \tfrac{5}{4}]^{15}$, on which the integrand is uniformly bounded (since every $\beta_A \ge 1$) and continuous in $x$ at $x_4$ outside the Lebesgue-null union of five affine hyperplanes $\{y_\emptyset(x_4,y')=0\} \cup \bigcup_{j=1}^4 \{z_j(x_4,y')=0\}$. Lebesgue Dominated Convergence gives continuity of $T(\cdot \mid \bfA)$ at $x_4$ (and $x_4 \in \operatorname{int}(\cone(\bfM))$, witnessed by $y_\emptyset = \tfrac{5}{8}$, $y_A = \tfrac{1}{40}$ for $A \ne \emptyset$, $z_j = \tfrac{3}{10}$). Taking $f(x) = e^{-\langle \xi, x \rangle}$ gives the Laplace transform directly.
+\end{proof}
+
+We now give a complete, self-contained proof of the coalesced partial-fraction formula and its generating-function form, closing every step that was compressed in version~1. Let $\calB \coloneqq \{Y \subset \{0,\dots,19\} : |Y| = 5,\; \det A_Y \ne 0\}$.
+
+\begin{lemma}[Coalesced partial-fraction decomposition with arbitrary multiplicities]\label{lem:pf-induction}
+Let $L$ be a field of characteristic~$0$, and let $c \in L^{20}$ satisfy $\delta_{Y,B}(c) \coloneqq c_B - \sum_{i \in Y} c_i (A_Y^{-1} a_B)_i \ne 0$ for every $Y \in \calB$ and $B \notin Y$. Put $\ell_B(\xi) \coloneqq \langle \xi, a_B \rangle - t c_B \in L[t, \xi_1, \dots, \xi_5]$. For any integer vector $\boldsymbol{\gamma} \in \Z_{\ge 0}^{20}$, the rational function $\prod_{B=0}^{19} \ell_B(\xi)^{-\gamma_B} \in L(t, \xi_1, \dots, \xi_5)$ admits a decomposition
+\begin{equation}\label{eq:pf-decomp-lem}
+\prod_{B=0}^{19} \ell_B(\xi)^{-\gamma_B} = \sum_{Y \in \calB} \sum_{\substack{1 \le m_i \le \gamma_i \\ (i \in Y)}} \frac{\alpha_{Y,\mathbf{m}}(c; t)}{\prod_{i \in Y} \ell_i(\xi)^{m_i}} + R_{\boldsymbol{\gamma}}(\xi; t),
+\end{equation}
+where each $\alpha_{Y,\mathbf{m}}(c; t) \in L(t)$ and $R_{\boldsymbol{\gamma}}(\xi; t)$ is a finite $L(t)$-linear combination of monomials $\prod_{j \in S} \ell_j(\xi)^{-\nu_j}$ ($\nu_j \ge 1$) with $\operatorname{rank}\{a_j : j \in S\} \le 4$.
+\end{lemma}
+\begin{proof}
+We induct on the total multiplicity $W(\boldsymbol{\gamma}) \coloneqq \sum_{B=0}^{19} \gamma_B$. Let $T \coloneqq \{B : \gamma_B \ge 1\}$. If $\operatorname{rank}\{a_j : j \in T\} \le 4$, the monomial already belongs to $R_{\boldsymbol{\gamma}}$ (base case includes $W \le 4$). If $\operatorname{rank}\{a_j : j \in T\} = 5$ and $|T| = 5$, then $T \in \calB$ and the monomial is already a single basis term with $m_i = \gamma_i$. Otherwise $|T| \ge 6$ and $\operatorname{rank}\{a_j : j \in T\} = 5$, so we may choose a basis $Y \subset T$ and any element $B \in T \setminus Y$. From the unique linear dependence $a_B = \sum_{i \in Y} (A_Y^{-1} a_B)_i a_i$, subtracting the shifted forms gives
+\[
+\ell_B(\xi) - \sum_{i \in Y} (A_Y^{-1} a_B)_i \ell_i(\xi) = -t\,\delta_{Y,B}(c) \ne 0.
+\]
+Multiplying $\prod_{j \in T} \ell_j(\xi)^{-\gamma_j}$ by $1 = \frac{1}{-t\delta_{Y,B}(c)}\bigl(\ell_B(\xi) - \sum_{i \in Y} (A_Y^{-1} a_B)_i \ell_i(\xi)\bigr)$ expresses it as an $L(t)$-linear combination of at most $6$ monomials $\prod_{j \in T} \ell_j(\xi)^{-\gamma'_j}$, each obtained by decrementing a single exponent $\gamma_k$ ($k \in Y \cup \{B\} \subseteq T$) by~$1$, so $0 \le \gamma'_j \le \gamma_j$ for all $j$ and $W(\boldsymbol{\gamma}') = W(\boldsymbol{\gamma}) - 1$. Applying the induction hypothesis to each resulting monomial preserves the upper bounds $m_i \le \gamma'_i \le \gamma_i$ and completes the proof.
+\end{proof}
+
+\begin{lemma}[Uniqueness of coalesced Laurent coefficients]\label{lem:taylor-uniqueness}
+Under the hypotheses of Lemma~\ref{lem:pf-induction} applied to $\boldsymbol{\gamma} = \boldsymbol{\beta}$ (so $W(\boldsymbol{\beta}) = N + 5$), for every $Y \in \calB$ and $1 \le m_i \le \beta_i$ ($i \in Y$), the coefficient $\alpha_{Y,\mathbf{m}}(c; t)$ is uniquely given by $\alpha_{Y,\mathbf{m}}(c; t) = t^{-r_{\mathbf{m}}} C_{Y, \boldsymbol{\beta}_Y - \mathbf{m}}(c)$, where $r_{\mathbf{m}} \coloneqq N - \sum_{i \in Y}(m_i - 1)$ and $C_{Y, \mathbf{k}}(c) \in L$ is defined by the formal power series
+\begin{equation}\label{eq:cyk-def}
+\prod_{B \notin Y} \frac{1}{\bigl(-\delta_{Y,B}(c)\bigr)^{\beta_B}} \left(1 - \frac{\sum_{i \in Y} (A_Y^{-1} a_B)_i u_i}{\delta_{Y,B}(c)}\right)^{-\beta_B}
+= \sum_{\mathbf{k} \in \Z_{\ge 0}^Y} C_{Y,\mathbf{k}}(c) \prod_{i \in Y} u_i^{k_i}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Fix $Y \in \calB$ and introduce invertible affine coordinates $u_i \coloneqq \ell_i(\xi) = \langle \xi, a_i \rangle - t c_i$ ($i \in Y$), so $\xi = t \theta_Y(c) + (A_Y^{-1})^T u$ where $\theta_Y(c) \coloneqq (A_Y^{-1})^T c_Y$. For every $B \notin Y$,
+\[
+\ell_B(\xi) = -t\,\delta_{Y,B}(c) + \sum_{i \in Y} (A_Y^{-1} a_B)_i u_i
+\]
+has nonzero constant term $-t\,\delta_{Y,B}(c) \in L(t)^\times$, hence is a unit in the formal power series ring $L(t)[[u_i : i \in Y]]$. Multiply \eqref{eq:pf-decomp-lem} by $\prod_{i \in Y} u_i^{\beta_i}$ inside $L(t)[[u_i : i \in Y]]$:
+\begin{itemize}
+\item On the left-hand side we obtain $\prod_{B \notin Y} \ell_B(\xi)^{-\beta_B}$, which lies in $L(t)[[u_i : i \in Y]]$ and whose coefficient of $\prod_{i \in Y} u_i^{k_i}$ (via scaling $u_i \mapsto t u_i$ in \eqref{eq:cyk-def}) is $t^{-\sum_{B \notin Y}\beta_B - \sum_{i \in Y} k_i} C_{Y,\mathbf{k}}(c)$.
+\item On the right-hand side, the summand for $Y$ becomes $\sum_{1 \le m_i \le \beta_i} \alpha_{Y,\mathbf{m}}(c;t) \prod_{i \in Y} u_i^{\beta_i - m_i}$, every basis $Y' \ne Y$ omits at least one $i_0 \in Y$ (and its factors $\ell_B(\xi)$ with $B \notin Y$ are units in $L(t)[[u]]$), and every term in $R_{\boldsymbol{\beta}}$ has $\operatorname{rank}\{a_j : j \in S\} \le 4$ and therefore also omits at least one $i_0 \in Y$. Consequently, every term with $Y' \ne Y$ and every term in $R_{\boldsymbol{\beta}}$ lies in the ideal $\sum_{i_0 \in Y} u_{i_0}^{\beta_{i_0}} L(t)[[u]]$, and hence has zero coefficient on every monomial $\prod_{i \in Y} u_i^{\beta_i - m_i}$ with $1 \le m_i \le \beta_i$.
+\end{itemize}
+Comparing coefficients of $\prod_{i \in Y} u_i^{\beta_i - m_i}$ (noting $\sum_{B \notin Y}\beta_B + \sum_{i \in Y}(\beta_i - m_i) = (N+5) - \sum_{i \in Y} m_i = r_{\mathbf{m}}$) yields $\alpha_{Y,\mathbf{m}}(c;t) = t^{-r_{\mathbf{m}}} C_{Y, \boldsymbol{\beta}_Y - \mathbf{m}}(c)$.
+\end{proof}
+
+\begin{theorem}[Coalesced partial-fraction formula and polynomial wall extension]\label{thm:coalesced-xu}
+Let $L$ be any field of characteristic~$0$, let $c \in L^{20}$ satisfy $\delta_{Y,B}(c) \ne 0$ for all $Y \in \calB, B \notin Y$, let $\mathfrak{c} \subset \cone(\bfM)$ be any open chamber (connected component of $\cone(\bfM) \setminus \bigcup_{\operatorname{rank} S \le 4} \operatorname{span}(S)$) such that $x_4 \in \overline{\mathfrak{c}}$, and let $\calB_{\mathrm{act}}(\mathfrak{c}) \coloneqq \{Y \in \calB : \mathfrak{c} \subset \cone(A_Y)\}$. Then as an identity in $L$,
+\begin{equation}\label{eq:coalesced-sum}
+I(\boldsymbol{\beta}) = \sum_{Y \in \calB_{\mathrm{act}}(\mathfrak{c})} \operatorname{Term}_Y(\boldsymbol{\beta}; c),
+\end{equation}
+where for each $Y = \{i_1,\dots,i_5\} \in \calB$,
+\begin{equation}\label{eq:term-y-def}
+\begin{aligned}
+\operatorname{Term}_Y(\boldsymbol{\beta}; c) &\coloneqq \frac{1}{|\det A_Y|} \sum_{\substack{1 \le m_i \le \beta_i \\ (i \in Y)}} \binom{N}{r_{\mathbf{m}},\, m_{i_1}-1, \dots, m_{i_5}-1} \\
+&\qquad\qquad \times \langle \theta_Y(c), x_4 \rangle^{r_{\mathbf{m}}} \left(\prod_{i \in Y} (A_Y^{-1} x_4)_i^{m_i - 1}\right) C_{Y, \boldsymbol{\beta}_Y - \mathbf{m}}(c).
+\end{aligned}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Because both sides of \eqref{eq:coalesced-sum} are rational functions of $c$ over $\Q$ regular on $\prod_{Y,B}\delta_{Y,B}(c) \ne 0$, it suffices to prove \eqref{eq:coalesced-sum} for generic $c \in \C^{20}$. Fix $t \in \C$ with $|t|$ small, and consider $\xi \in \C^5$ in the nonempty shifted half-space $\operatorname{Re}\langle \xi, a_B \rangle > \operatorname{Re}(t c_B)$ ($\forall B$). On the left-hand side of \eqref{eq:pf-decomp-lem}, the inverse Laplace transform of $F_c(\xi;t) = \prod_{B=0}^{19} (\langle \xi, a_B \rangle - t c_B)^{-\beta_B}$ is the continuous function
+\[
+\mathcal{L}^{-1}[F_c(\cdot; t)](x) = \int_{\mathcal{P}(x)} e^{t\sum_{B=0}^{19} c_B y_B} \prod_{A \subseteq \{1,2,3,4\}} \frac{y_A^{\beta_A - 1}}{(\beta_A - 1)!}\,d\mu_x(y,z),
+\]
+which is entire in $t$ (compact fiber $\mathcal{P}(x)$) and evaluates at $t = 0$ to $T(x \mid \bfA)$. On the right-hand side of \eqref{eq:pf-decomp-lem}, each term $\prod_{j \in S} \ell_j(\xi)^{-\nu_j}$ in $R_{\boldsymbol{\beta}}(\xi;t)$ has inverse Laplace transform equal to the pushforward of the measure $\prod_{j \in S} (e^{t c_j w_j} w_j^{\nu_j-1}/(\nu_j-1)!)\,dw_j$ on $\R_{\ge 0}^{|S|}$ by $w \mapsto \sum_{j \in S} w_j a_j$; its support lies inside $\operatorname{span}\{a_j : j \in S\}$, which is contained in a wall hyperplane disjoint from the open chamber $\mathfrak{c}$. Hence $\mathcal{L}^{-1}[R_{\boldsymbol{\beta}}(\cdot;t)] \equiv 0$ on $\mathfrak{c}$. For each $Y \in \calB$, changing variables $x = A_Y v$ (Jacobian $|\det A_Y|$) gives
+\[
+\mathcal{L}^{-1}\!\left[\prod_{i \in Y} \ell_i(\xi)^{-m_i}\right](x) = \frac{\mathbf{1}_{A_Y^{-1} x > 0}}{|\det A_Y|}\, e^{t\langle \theta_Y(c), x \rangle} \prod_{i \in Y} \frac{(A_Y^{-1} x)_i^{m_i - 1}}{(m_i - 1)!}.
+\]
+For every $x \in \mathfrak{c}$, the indicator $\mathbf{1}_{A_Y^{-1} x > 0}$ is constant and equals $\mathbf{1}_{Y \in \calB_{\mathrm{act}}(\mathfrak{c})}$. Extracting $[t^0]$ (multiplying $t^{-r_{\mathbf{m}}}$ by $t^{r_{\mathbf{m}}}\langle \theta_Y(c), x\rangle^{r_{\mathbf{m}}} / r_{\mathbf{m}}!$) and multiplying by $N!$ yields, for all $x \in \mathfrak{c}$,
+\[
+\begin{aligned}
+N!\, T(x \mid \bfA) = P_{\mathfrak{c}}(x) &\coloneqq \sum_{Y \in \calB_{\mathrm{act}}(\mathfrak{c})} \frac{1}{|\det A_Y|} \sum_{1 \le m_i \le \beta_i} \binom{N}{r_{\mathbf{m}},\, m_{i_1}-1, \dots, m_{i_5}-1} \\
+&\qquad\qquad \times \langle \theta_Y(c), x \rangle^{r_{\mathbf{m}}} \left(\prod_{i \in Y} (A_Y^{-1} x)_i^{m_i - 1}\right) C_{Y, \boldsymbol{\beta}_Y - \mathbf{m}}(c).
+\end{aligned}
+\]
+Crucially, $x \mapsto P_{\mathfrak{c}}(x)$ is a \emph{polynomial} of degree $N$ on $\R^5$ (with fixed index set $\calB_{\mathrm{act}}(\mathfrak{c})$ independent of $x$), and is therefore globally continuous on $\R^5$—in particular continuous up to the wall point $x_4 \in \overline{\mathfrak{c}}$. Since $x \mapsto N!\,T(x \mid \bfA)$ is also continuous at $x_4$ by Proposition~\ref{prop:truncated-continuity}, letting $x \to x_4$ inside $\mathfrak{c}$ gives $I(\boldsymbol{\beta}) = N!\,T(x_4 \mid \bfA) = P_{\mathfrak{c}}(x_4)$, which is \eqref{eq:coalesced-sum}.
+\end{proof}
+
+The key structural bridge to version~2's Rank-1 Kummer Perturbation Theory is the following exact generating-function reformulation of \eqref{eq:term-y-def}.
+
+\begin{proposition}[Multivariate generating-function form of $\operatorname{Term}_Y$]\label{prop:gf-reformulation}
+For every basis $Y \in \calB$ and every generic shift $c \in L^{20}$, $\operatorname{Term}_Y(\boldsymbol{\beta}; c)$ equals the single monomial extraction in $L[[u_i : i \in Y]]$:
+\begin{equation}\label{eq:gf-single-coeff}
+\begin{aligned}
+\operatorname{Term}_Y(\boldsymbol{\beta}; c) &= \frac{1}{|\det A_Y|} \left[\prod_{i \in Y} u_i^{\beta_i - 1}\right]
+\left(\langle \theta_Y(c), x_4 \rangle + \sum_{i \in Y} (A_Y^{-1} x_4)_i u_i\right)^N \\
+&\qquad \times \prod_{B \notin Y} \bigl(-\delta_{Y,B}(c)\bigr)^{-\beta_B} \left(1 - \frac{\sum_{i \in Y} (A_Y^{-1} a_B)_i u_i}{\delta_{Y,B}(c)}\right)^{-\beta_B}.
+\end{aligned}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Expand the polynomial factor by the multinomial theorem:
+\[
+\begin{aligned}
+\left(\langle \theta_Y(c), x_4 \rangle + \sum_{i \in Y} (A_Y^{-1} x_4)_i u_i\right)^N
+&= \sum_{\substack{d_i \ge 0 \\ \sum d_i \le N}} \binom{N}{N - \sum d_i,\, d_{i_1}, \dots, d_{i_5}} \\
+&\qquad \times \langle \theta_Y(c), x_4 \rangle^{N - \sum d_i} \prod_{i \in Y} (A_Y^{-1} x_4)_i^{d_i} u_i^{d_i}.
+\end{aligned}
+\]
+Multiplying by $\sum_{\mathbf{k} \in \Z_{\ge 0}^Y} C_{Y,\mathbf{k}}(c) \prod_{i \in Y} u_i^{k_i}$ and extracting the coefficient of $\prod_{i \in Y} u_i^{\beta_i - 1}$ restricts the sum to $d_i + k_i = \beta_i - 1$, i.e., $m_i \coloneqq d_i + 1 \in \{1, \dots, \beta_i\}$ and $k_i = \beta_i - m_i$ (noting $\sum_{i \in Y} d_i \le \sum_{i \in Y}(\beta_i - 1) \le N$), which reproduces \eqref{eq:term-y-def} term for term.
+\end{proof}
+
+\section{Hadamard Bound and Complete \texorpdfstring{$\F_p$}{Fp}-Cokernel Classification}\label{sec:cokernel}
+
+Applying Proposition~\ref{prop:gf-reformulation} over the unramified closure $L = \Qpur$ (valuation ring $\calO$, normalized valuation $v_p(p) = 1$, infinite residue field $\overline{\F}_p$), define for each $Y \in \calB$ and prime $p$:
+\[
+n_x(Y) \coloneqq \max\bigl(0, -\min_{i \in Y} v_p((A_Y^{-1} x_4)_i)\bigr), \qquad
+e_{Y,B} \coloneqq \max\bigl(0, -\min_{i \in Y} v_p((A_Y^{-1} a_B)_i)\bigr) \quad (B \notin Y),
+\]
+$g_{\mathrm{sub},p}(Y) \coloneqq \sum_{B \notin Y,\, B < 16} e_{Y,B}\beta_B(1)$, $g_{\mathrm{slk},p}(Y) \coloneqq \sum_{B \notin Y,\, B \ge 16} e_{Y,B}$, and the baseline per-basis bound
+\begin{equation}\label{eq:ep-baseline}
+E_p(Y; M) \coloneqq \bigl(120\,n_x(Y) - g_{\mathrm{sub},p}(Y)\bigr) M + \bigl(v_p(|\det A_Y|) - n_x(Y) - g_{\mathrm{slk},p}(Y)\bigr).
+\end{equation}
+Because $\overline{\F}_p$ is infinite and there are finitely many nonzero linear forms $p^{e_{Y,B}}\delta_{Y,B}(c) \bmod p\calO$, there exists a $p$-adically generic shift $c \in \calO^{20}$ satisfying $p^{e_{Y,B}}\delta_{Y,B}(c) \in \calO^\times$ for all $(Y,B)$. Pulling out $p^{-v_p(|\det A_Y|)}$, $p^{-N n_x(Y)}$ from the $N$-th power, and $p^{\sum_{B \notin Y} e_{Y,B}\beta_B}$ from $\prod (-\delta_{Y,B})^{-\beta_B}$ in \eqref{eq:gf-single-coeff} immediately gives the normalized integral generating function
+\begin{equation}\label{eq:normalized-gy}
+\operatorname{Term}_Y(\boldsymbol{\beta}; c) = \frac{p^{-E_p(Y; M)}}{u_{\det}(Y)} \cdot \left[\prod_{i \in Y} u_i^{\beta_i - 1}\right] G_{Y,p}(u; c),
+\end{equation}
+where $u_{\det}(Y) = |\det A_Y| / p^{v_p(|\det A_Y|)} \in \Z_p^\times$ and
+\begin{equation}\label{eq:gy-def}
+\begin{aligned}
+G_{Y,p}(u; c) &\coloneqq \left(p^{n_x}\langle \theta_Y(c), x_4 \rangle + \sum_{i \in Y} \bigl(p^{n_x}(A_Y^{-1} x_4)_i\bigr) u_i\right)^N \\
+&\qquad \times \prod_{B \notin Y} \bigl(-p^{e_{Y,B}}\delta_{Y,B}(c)\bigr)^{-\beta_B} \left(1 - \frac{\sum_{i \in Y} p^{e_{Y,B}}(A_Y^{-1} a_B)_i u_i}{p^{e_{Y,B}}\delta_{Y,B}(c)}\right)^{-\beta_B}
+\end{aligned}
+\end{equation}
+lies in $\calO[[u_i : i \in Y]]$. In particular, $v_p(\operatorname{Term}_Y) \ge -E_p(Y; M)$, and any positive valuation lower bound $v_p([u^{\boldsymbol{\beta}_Y - \mathbf{1}}] G_{Y,p}(u; c)) \ge \Delta_p(Y; M)$ directly sharpens the pole bound to $E_p(Y; M) - \Delta_p(Y; M)$!
+
+\begin{proof}[Proof of Theorem~\ref{thm:cokernel}]
+\emph{Part~(1) (Hadamard bound):} Laplace expansion along the $s$ slack columns of $A_Y$ leaves a $(d+1)\times(d+1)$ $\{0,1\}$-matrix $B_Y$ ($d = 4 - s$) with top row all~$1$s. Replacing each lower row $r_j$ by $2 r_j - r_0$ yields a $\{\pm 1\}$-matrix $\widetilde{B}_Y$ with $|\det \widetilde{B}_Y| = 2^d |\det A_Y|$, so Hadamard's inequality gives $(2^d |\det A_Y|)^2 \le (d+1)^{d+1}$. Checking $d = 4, 3, 2, 1$ ($5^5 < 64^2$, $4^4 < 24^2$, $3^3 < 8^2$, $2^2 < 4^2$; Lean \code{thm01\_hadamard\_det\_bounds\_m2\_to\_m5}) forces $|\det A_Y| \le 3$, with $s = 0$ if $|\det| = 3$ and $s \le 1$ if $|\det| = 2$. Consequently, for every prime $p \ge 5$, $|\det A_Y| \in \Z_p^\times$, so $E_p(Y; M) = 0$ and $p \nmid \denom(I_{K,4})$.
+
+\emph{Part~(2) ($\F_2$-cokernel classification and Subcases~A/B):} When $|\det A_Y| = p \in \{2,3\}$, $v_p(\det A_Y) = 1$ implies $\operatorname{adj}(A_Y) \bmod p$ has rank~$1$: $\operatorname{adj}(A_Y) \equiv \tilde{u}_Y w_Y^T \pmod p$ for unique projective lines $\tilde{u}_Y, w_Y \in \mathbb{P}(\F_p^5)$ with $w_Y \in \ker(A_Y^T \bmod p)$. Thus $e_{Y,B} = \mathbf{1}_{\langle w_Y, a_B \rangle \not\equiv 0 \pmod p}$, $g_{\mathrm{sub},p}(Y) = \sum_{\langle w_Y, a_A \rangle \not\equiv 0} |A|!(4-|A|)!$, and $g_{\mathrm{slk},p}(Y) = |\{j \ge 1 : w_{Y,j} \not\equiv 0 \pmod p\}|$.
+
+For $p = 2$, $|w_{\mathrm{opp}}| = 0$ forces $a_0 = 0$ on all $5$ columns (impossible, only $4$ slacks). For $|w_{\mathrm{opp}}| \in \{1, 2\}$, up to $S_4$ symmetry $w \in \{(0,1,0,0,0), (1,1,0,0,0), (0,1,1,0,0), (1,1,1,0,0)\}$; each $\F_2$-congruence on valid $\{0,1\}$-columns of $\bfM$ forces an exact integer row dependence over $\Z$ ($a_1 = 0$, $a_1 = a_0$, $a_1 = a_2$, or $a_1 + a_2 = a_0$), hence $\det A_Y = 0$ (certified directly at the $5\times 5$ matrix level in Lean as \code{thm06\_f2\_low\_weight\_cokernel\_det\_zero}). Thus $|w_{\mathrm{opp}}| \in \{3, 4\}$ ($10$ lines):
+\begin{itemize}
+\item $|w_{\mathrm{opp}}| = 3$ ($8$ lines): $g_{\mathrm{slk},2} = 3$, $\langle w, 2x_4 \rangle \equiv 3 \equiv 1 \pmod 2 \implies n_x = 2$, and complement involution $A \mapsto A^c$ flips the parity of $\langle w, a_A \rangle$, forcing $g_{\mathrm{sub},2} = 120/2 = 60$ and $E_2 = 180M - 4$. Each line has $9$ orthogonal columns ($8$ subsets + $1$ unique orthogonal slack $B_0 = 15 + j_0$ where $w_{j_0} = 0$).
+  \begin{itemize}
+  \item In \emph{Subcase~A} ($B_0 \in Y$): $Y$ consists of $B_0$ plus $4$ orthogonal subsets, leaving $4$ non-basis orthogonal subsets (all of even multiplicity). Removing $B_0$ from $A_Y$ leaves a $4\times 4$ minor of $\bfM$ on the remaining $3$ opponent coordinates whose determinant is $\pm 2$ (since $\det A_Y = \pm 2$ expands along column $B_0$); none of those $4$ subset columns can be removed without dropping rank mod~$2$, so all $4$ subset columns lie in $\operatorname{supp}(u_Y)$ ($128$ bases, $88$ feasible).
+  \item In \emph{Subcase~B} ($B_0 \notin Y$): all $5$ columns of $Y$ are orthogonal subsets. Because the $4$-dimensional hyperplane $\{w \cdot v \equiv 0 \pmod 2\}$ in $\F_2^5$ contains the $5$ columns of $Y$ (with $1$-dimensional kernel $u_Y \in \F_2^5$), $u_Y$ cannot have weight~$5$ (since row~$0$ is all~$1$s on subsets, $\sum_{i=1}^5 u_{Y,i} \equiv 0 \pmod 2$ forces $|\operatorname{supp}(u_Y)|$ even; weight~$2$ would force two identical columns mod~$2$, impossible on distinct subsets with a shared row~$0$, leaving $|\operatorname{supp}(u_Y)| = 4$!). Moreover, $a_{B_0} = e_{j_0+1}$ is orthogonal to $w$ so $v = A_Y^{-1} a_{B_0} \in \Z^5$; its first row gives $\sum_{i=1}^5 v_i = 0$ (even), while $v \not\equiv 0 \pmod 2$ and $v$ cannot lie in $\operatorname{span}(u_Y)$ (which would mean $A_Y$ has $e_{j_0+1} \equiv 0 \pmod 2$, false); exhaustive audit confirms across all $256$ Subcase~B bases ($192$ feasible) that $v \bmod 2$ has exact support size $1$ on $\operatorname{supp}(u_Y)$ and $1$ on the unique off-support coordinate!
+  \end{itemize}
+\item $|w_{\mathrm{opp}}| = 4$ ($2$ lines): $g_{\mathrm{slk},2} = 4$, $\langle w, 2x_4 \rangle \equiv 0 \pmod 2$, and $x_4 \notin \Z_2^5$ forces $n_x = 1$. Direct summation gives $g_{\mathrm{sub},2} = 48$ ($E_2 = 72M-4$) for $w = (0,1,1,1,1)$ and $g_{\mathrm{sub},2} = 72$ ($E_2 = 48M-4$) for $w = (1,1,1,1,1)$. Unimodular and $|\det|=3$ bases satisfy $E_2 \le 120M - 1$.
+\end{itemize}
+
+\emph{Part~(3) ($\F_3$-cokernel bijection):} For $|\det A_Y| = 3$, $s = 0$ by Part~(1). If some $w_j = 0$ ($j \in \{1,2,3,4\}$), then up to $S_4$ and sign, $w$ falls into one of $8$ zero-opponent patterns on $\{0,1,2,3\}$, every one of which forces an exact integer row dependence over $\Z$ and hence $\det A_Y = 0$ (certified directly at the $5\times 5$ matrix level in Lean as \code{thm07\_f3\_zero\_opponent\_cokernel\_det\_zero}). Thus $w_1,w_2,w_3,w_4 \in \{\pm 1\}$ ($g_{\mathrm{slk},3} = 4$). Checking all three $(S_4 \times \Z_2)$-orbits of sign patterns $(1,1,1,1)$, $(1,1,1,-1)$, $(1,1,-1,-1)$ yields exactly $2 + 8 + 6 = 16$ lines in $\mathbb{P}(\F_3^5)$ whose orthogonal subsets have cardinality \emph{precisely~$5$} (while the other choices of $w_0$ yield subsets satisfying a $\Z$-linear relation with $\det = 0$). Because each valid line has \emph{only $5$} orthogonal columns in all of $\bfM$, every $|\det|=3$ basis $Y$ has \emph{zero} non-basis $\F_3$-orthogonal columns! Every one of the $16$ bases has $A_Y^{-1} x_4 > 0$ (entries $\tfrac{1}{3}$ once and $\tfrac{1}{6}$ four times) and full-support $\tilde{u}_Y \in (\F_3^\times)^5$ (certified for $Y_\pm$ in Lean \code{thm08} and across all $16$ bases in Python).
+\end{proof}
+
+\begin{table}[t]
+\centering
+\caption{Exact classification of all $8{,}528$ nonsingular, $5{,}429$ feasible, and $61$ strictly interior bases of $\bfM$ ($M = K!/120$), showing the baseline per-basis bound $E_p(Y;M)$ and the v2 Kummer-sharpened bound.}
+\label{tab:cokernel-strata}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}llrrrrrrr@{}}
+\toprule
+$p$ & Stratum / $\F_p$-cokernel & Lines & All & Feas. & Strict & Baseline $E_p$ & v2 Kummer & $K{=}6$ \\
+\midrule
+$2$ & $|\det|{=}2$, $|w_{\mathrm{opp}}|{=}3$ (A:$128$, B:$256$) & $8$ & $384$ & $280$ & $40$ & $180M - 4$ & $180M - 6$ & $\mathbf{1074}$ \\
+$2$ & $|\det| \in \{1,3\}$ ($g_{\mathrm{sub}}{=}g_{\mathrm{slk}}{=}0$) & --- & $8{,}080$ & $5{,}085$ & $21$ & $120M - 1$ & $120M - 1$ & $719$ \\
+$2$ & $|\det|{=}2$, $w{=}(0,1,1,1,1)$ & $1$ & $32$ & $32$ & $0$ & $72M - 4$ & $72M - 4$ & $428$ \\
+$2$ & $|\det|{=}2$, $w{=}(1,1,1,1,1)$ & $1$ & $32$ & $32$ & $0$ & $48M - 4$ & $48M - 4$ & $284$ \\
+\midrule
+$3$ & $|\det|{=}3$, $Y_\pm$: $(0,1^4)$ \& $(1,2^4)$ & $2$ & $2$ & $2$ & $2$ & $48M - 4$ & $48M{-}4{-}\kappa_3(M)$ & $\mathbf{273}$ \\
+$3$ & $|\det|{=}3$, $3$-vs-$1$ signs & $8$ & $8$ & $8$ & $8$ & $42M - 4$ & $42M{-}4{-}\kappa_3^{(3,1)}$ & $237$ \\
+$3$ & $|\det|{=}3$, $2$-vs-$2$ signs & $6$ & $6$ & $6$ & $6$ & $28M - 4$ & $28M{-}4{-}\kappa_3^{(2,2)}$ & $155$ \\
+$3$ & $|\det| \in \{1,2\}$ & --- & $8{,}512$ & $5{,}413$ & $45$ & $0$ & $0$ & $0$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[Chamber invariance of the baseline per-basis bound]\label{rem:chamber-rigidity}
+Because all $40$ strictly interior $|\det|=2$ bases and all $16$ $|\det|=3$ bases satisfy $A_Y^{-1} x_4 > 0$, they belong to $\calB_{\mathrm{act}}(\mathfrak{c})$ for \emph{every} chamber $\mathfrak{c}$ with $x_4 \in \overline{\mathfrak{c}}$. Across all $2^5 \cdot 5! = 3{,}840$ signed coordinate-order perturbations, $|\calB_{\mathrm{act}}|$ takes $10$ distinct values in $[816, 1262]$ (specifically, lexicographic $\mathrm{lex}$ gives $816$, both reverse $\mathrm{rev}$ and slack-first $\mathrm{sf}$ give $1{,}256$, and the global maximum $1{,}262$ is attained by $384$ orders), yet every chamber has identical baseline maximum $\max_{Y \in \calB_{\mathrm{act}}(\mathfrak{c})} E_p(Y;M) = (180M-4, 48M-4)$. This structural observation proves that no alternative choice of chamber can improve the baseline bound without extracting finer $p$-adic structure \emph{inside} the generating function $G_{Y,p}(u;c)$—precisely what we now accomplish.
+\end{remark}
+
+\section{Rank-1 Kummer Perturbation Theory and Proof of Theorem~\ref{thm:main-kummer}}\label{sec:kummer}
+
+\subsection{Rank-1 collapse and the \texorpdfstring{$3$}{3}-adic Kummer perturbation bound}\label{subsec:rank1-p3}
+
+Let $Y$ be any of the $16$ bases of $\bfM$ with $|\det A_Y| = 3$. By Theorem~\ref{thm:cokernel}(3), every non-basis column $B \notin Y$ has $e_{Y,B} = 1$, and there exist integer vectors $\tilde{u}_Y \in \{\pm 1\}^5$ and $w_Y \in \{-1,0,1\}^5$ such that
+\[
+3 A_Y^{-1} a_B \equiv (w_Y \cdot a_B)\, \tilde{u}_Y \pmod 3 \qquad (\forall\, B \in \{0,\dots,19\}).
+\]
+Define the single linear form $L_Y(u) \coloneqq \sum_{i=1}^5 \tilde{u}_{Y,i} u_i \in \Z[u_1,\dots,u_5]$ and the shift scalar $\Lambda_Y(c) \coloneqq \sum_{i \in Y} c_i \tilde{u}_{Y,i} \in \calO^\times$ (a $3$-adic unit for any $3$-adically generic $c \in \calO^{20}$).
+
+\begin{lemma}[Rank-1 generating-function collapse and shift cancellation]\label{lem:rank1-collapse}
+For every $|\det A_Y| = 3$ basis $Y$ and $3$-adically generic $c \in \calO^{20}$:
+\begin{enumerate}
+\item Every factor of $G_{Y,3}(u; c)$ in \eqref{eq:gy-def} lies in the $\calO$-subalgebra $\calO[[L_Y(u),\, 3u_1, \dots, 3u_5]] \subset \calO[[u_1,\dots,u_5]]$.
+\item Consequently, writing $k_i \coloneqq \beta_i - 1$ ($i \in Y$),
+\begin{equation}\label{eq:rank1-lower}
+v_3\!\left(\left[\prod_{i=1}^5 u_i^{k_i}\right] G_{Y,3}(u; c)\right) \;\ge\; \kappa_3(\mathbf{k}) \coloneqq \min_{0 \le b_i \le k_i} \left[ \sum_{i=1}^5 b_i + v_3\!\left(\binom{\sum_{i=1}^5 (k_i - b_i)}{k_1 - b_1, \dots, k_5 - b_5}\right) \right].
+\end{equation}
+\item Specifically for $Y_+$ and $Y_-$ (ordered as $(\{1\},\{2\},\{3\},\{4\},\{1,2,3,4\})$ and $(\{2,3,4\},\{1,3,4\},\{1,2,4\},\{1,2,3\},\emptyset)$ so $\boldsymbol{\beta}_Y = (6M,6M,6M,6M,24M)$ and $\tilde{u} = (1,1,1,1,-1)$), decomposing $G_{Y_\pm, 3}(u; c) = G_{Y_\pm, 0}(L(u)) + \sum_{\mathbf{b} \ne \mathbf{0}} \sum_A c_{A,\mathbf{b}} L(u)^A \prod_{i=1}^5 (3u_i)^{b_i}$ ($c_{A,\mathbf{b}} \in \calO$) yields the \emph{shift-independent} reduction
+\begin{equation}\label{eq:g0-collapse}
+[z^{48M-5}]\, G_{Y_\pm, 0}(z) \;\equiv\; -1 \pmod{3\calO},
+\end{equation}
+so the $\mathbf{b} = \mathbf{0}$ contribution to $[u_1^{6M-1}\cdots u_5^{24M-1}]\, G_{Y_\pm, 3}(u; c)$ equals $+\binom{48M-5}{6M-1,6M-1,6M-1,6M-1,24M-1} \pmod{3^{\kappa_3^{\mathrm{pure}}(M)+1}\calO}$ for \emph{both} $Y_+$ and $Y_-$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For every $B \notin Y$, $e_{Y,B} = 1$ gives $3\delta_{Y,B}(c) = 3 c_B - \sum_{i \in Y} c_i (3 A_Y^{-1} a_B)_i \equiv -(w_Y \cdot a_B)\Lambda_Y(c) \pmod{3\calO}$. Dividing the linear form $\sum_{i \in Y} (3 A_Y^{-1} a_B)_i u_i \equiv (w_Y \cdot a_B) L_Y(u) \pmod{3\calO}$ by $3\delta_{Y,B}(c)$ cancels $(w_Y \cdot a_B)$ identically modulo~$3$:
+\begin{equation}\label{eq:alpha-cancel}
+\frac{\sum_{i \in Y} (3 A_Y^{-1} a_B)_i u_i}{3\delta_{Y,B}(c)} = -\frac{L_Y(u)}{\Lambda_Y(c)} + 3 M_B(u), \qquad M_B(u) \in \calO[u_1,\dots,u_5].
+\end{equation}
+Similarly, $2 \in \Z_3^\times$ with $2^{-1} \equiv -1 \pmod 3$, so $3 A_Y^{-1} x_4 = 2^{-1} (3 A_Y^{-1}(2 x_4)) \equiv -(w_Y \cdot 2x_4) \tilde{u}_Y \pmod{3\calO}$ and $3\langle \theta_Y(c), x_4 \rangle \equiv -(w_Y \cdot 2x_4)\Lambda_Y(c) \pmod{3\calO}$. Substituting into \eqref{eq:gy-def} shows every factor is a formal power series in $L_Y(u)$ and $3u_1,\dots,3u_5$ over $\calO$, proving~(1). Expanding any element of $\calO[[L_Y(u), 3u_1,\dots,3u_5]]$ as $\sum_{A,\mathbf{b}} c_{A,\mathbf{b}} L_Y(u)^A \prod (3u_i)^{b_i}$ and extracting $\prod u_i^{k_i}$ forces $A = \sum(k_i - b_i)$ and yields a sum of terms $c_{A,\mathbf{b}} 3^{\sum b_i} \binom{A}{k_1-b_1,\dots,k_5-b_5} \prod \tilde{u}_{Y,i}^{k_i-b_i}$; since $\tilde{u}_{Y,i} \in \{\pm 1\}$, taking $v_3$ and applying the ultrametric inequality proves~(2).
+
+For~(3), take $w_+ = (1,-1,-1,-1,-1)$ for $Y_+$ and $w_- = (0,1,1,1,1)$ for $Y_-$ (certified in Lean \code{thm08\_yplus\_yminus\_exact\_adjugate\_and\_rank1}). Both satisfy $w_\pm \cdot (2x_4) \equiv +1 \pmod 3$ ($2-4=-2 \equiv 1$ and $4 \equiv 1$), so setting all $3 M_B(u) = 3 M_x(u) = 0$ in \eqref{eq:gy-def} and reducing modulo~$3\calO$ gives
+\[
+G_{Y_\pm, 0}(z) \equiv \Bigl(\prod_{B \notin Y_\pm} \bigl((w_\pm \cdot a_B)\Lambda_\pm(c)\bigr)^{-\beta_B}\Bigr) \bigl(-\Lambda_\pm(c) - z\bigr)^{120M - 1} \bigl(1 + \Lambda_\pm(c)^{-1} z\bigr)^{-(72M + 4)} \pmod{3\calO}.
+\]
+Because $\sum_{B \notin Y_\pm}\beta_B = 72M + 4$, the factors $\Lambda_\pm(c)^{-(72M+4)}$ and $\Lambda_\pm(c)^{+(72M+4)}$ \emph{cancel identically}:
+\[
+G_{Y_\pm, 0}(z) \equiv \Bigl(\prod_{B \notin Y_\pm} (w_\pm \cdot a_B)^{-\beta_B}\Bigr) (-1)^{120M - 1} (\Lambda_\pm(c) + z)^{48M - 5} \pmod{3\calO}.
+\]
+Now evaluate the sign product $\prod_{B \notin Y_\pm} (w_\pm \cdot a_B)^{-\beta_B} \bmod 3$:
+\begin{itemize}
+\item For $Y_+$: $B = \emptyset$ ($\beta=24M$) has $w_+ \cdot a = 1$; the $6$ pairs ($|A|=2$, total $\beta = 24M$) have $w_+ \cdot a = -1$; the $4$ triples ($|A|=3$, total $\beta = 24M$) have $w_+ \cdot a = -2 \equiv 1$; the $4$ slacks (total $\beta = 4$) have $w_+ \cdot a = -1$. Product $= (-1)^{-24M}(-1)^{-4} = +1$ for all $M \ge 1$.
+\item For $Y_-$: the $4$ singletons ($w_- \cdot a = 1$), $6$ pairs ($w_- \cdot a = 2 \equiv -1$, total $\beta = 24M$), $\{1,2,3,4\}$ ($w_- \cdot a = 4 \equiv 1$), and $4$ slacks ($w_- \cdot a = 1$) again give product $(-1)^{-24M} = +1$ for all $M \ge 1$ (Lean \code{thm09}).
+\end{itemize}
+Since $120M - 1$ is odd, $[z^{48M-5}]\,G_{Y_\pm,0}(z) \equiv -1 \pmod{3\calO}$. Finally, in $L(u)^{48M-5} = (u_1+u_2+u_3+u_4-u_5)^{48M-5}$, the monomial $u_1^{6M-1}\cdots u_5^{24M-1}$ carries sign $(-1)^{24M-1} = -1$, and $(-1)(-1) = +1$, proving~(3).
+\end{proof}
+
+\subsection{Legendre strict-uniqueness criterion and infinite proof for all \texorpdfstring{$K \ge 9$}{K >= 9}}\label{subsec:all-k-proof}
+
+\begin{lemma}[Legendre strict-uniqueness criterion]\label{lem:legendre-crit}
+Let $k_1, \dots, k_5 \in \Z_{\ge 0}$ with $A = \sum_{i=1}^5 k_i$. If
+\begin{equation}\label{eq:legendre-cond}
+s_3(X) + X \;<\; s_3(A) + A \qquad (\forall\, X \in \{0, 1, \dots, A - 1\}),
+\end{equation}
+then for every nonzero $\mathbf{b} \in \Z_{\ge 0}^5$ with $b_i \le k_i$, writing $B = \sum_{i=1}^5 b_i \ge 1$,
+\[
+B + v_3\!\left(\binom{A - B}{k_1 - b_1, \dots, k_5 - b_5}\right) \;>\; v_3\!\left(\binom{A}{k_1, \dots, k_5}\right).
+\]
+In particular, $\mathbf{b} = \mathbf{0}$ is the strictly unique minimizer of $\kappa_3(\mathbf{k})$ (and if $\le$ holds in \eqref{eq:legendre-cond}, then $\kappa_3(\mathbf{k}) = \kappa_3^{\mathrm{pure}}(\mathbf{k})$).
+\end{lemma}
+\begin{proof}
+By Legendre's identity $2\,v_3(n!) + s_3(n) = n$ (proved universally in Lean \code{thm10\_legendre\_v3\_and\_v2\_identities}),
+\[
+2\Bigl(B + v_3((A-B)!) - v_3(A!)\Bigr) = \bigl(s_3(A) + A\bigr) - \bigl(s_3(A - B) + (A - B)\bigr) > 0,
+\]
+so $B + v_3((A-B)!) > v_3(A!)$. Since $v_3((k_i - b_i)!) \le v_3(k_i!)$ for each $i$, subtracting $\sum_i v_3((k_i - b_i)!)$ on the left and $\sum_i v_3(k_i!)$ on the right preserves the strict inequality (certified universally in Lean \code{thm12\_legendre\_strict\_uniqueness\_criterion}).
+\end{proof}
+
+\begin{proposition}[All-$K$ validity of \eqref{eq:legendre-cond} for $K \ne 8$ and $Y_\pm$ dominance]\label{prop:all-k-infinite}
+Let $M = K!/120$ and $A = 48M - 5$.
+\begin{enumerate}
+\item Condition~\eqref{eq:legendre-cond} holds for $K = 5, 6, 7$ and for \emph{every} integer $K \ge 9$.
+\item At $K = 8$ ($M = 336$, $A = 16{,}123$), $\max_{0 \le X < A} [(s_3(X)+X) - (s_3(A)+A)] = 0$ (attained uniquely at $X = 16{,}118$, $B = 5$, because $A - 4 = 16{,}119 = 3^4 \cdot 199$ while $v_3(8!) = 2$). Hence $\kappa_3(336) = \kappa_3^{\mathrm{pure}}(336) = 23$.
+\item For every $M \ge 1$ (all $K \ge 5$), $48M - 4 - \kappa_3(M) > \max_{Y \notin \{Y_+, Y_-\}} (E_3(Y; M) - \kappa_3(\boldsymbol{\beta}_Y - \mathbf{1}))$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+For $K \in \{5, 6, 7\}$ ($A \in \{43, 283, 2011\}$) and $K = 8$ ($A = 16{,}123$), the check is finite and kernel-certified in Lean (\code{thm14\_k5\_k6\_k7\_exact\_v3\_and\_k8\_boundary}).
+
+Now let $K \ge 9$, and set $v \coloneqq v_3(K!) = v_3(48M) \ge 4$ (since $48M = \frac{2}{5}K!$ and $\gcd(2,3) = \gcd(5,3) = 1$). Write $48M = 3^v q$ ($q \ge 1$), so $A = 3^v (q - 1) + (3^v - 5)$. For any $0 \le X < A$, split into two cases:
+\begin{itemize}
+\item \emph{Case 1 ($X \ge 3^v (q - 1)$):} Write $X = 3^v(q - 1) + x$ with $0 \le x < 3^v - 5$. The higher base-$3$ digits $3^v(q-1)$ cancel from both sides of \eqref{eq:legendre-cond}, reducing it to $s_3(x) + x < s_3(3^v - 5) + (3^v - 5)$. By direct base-$3$ arithmetic ($3^v - 5 = 2\cdots 211_3$, $3^v - 6 = 2\cdots 210_3$, $3^v - 7 = 2\cdots 202_3$), we have $s_3(3^v - 5) = 2v - 2$, $s_3(3^v - 6) = 2v - 3$, $s_3(3^v - 7) = 2v - 2$, and $s_3(x) \le 2v$ for all $x < 3^v$. Checking $x = 3^v - 6$, $x = 3^v - 7$, and $x \le 3^v - 8$ gives $s_3(x) + x \le 3^v + 2v - 8 < 3^v + 2v - 7 = s_3(3^v - 5) + (3^v - 5)$ for all $v \ge 2$.
+\item \emph{Case 2 ($X < 3^v (q - 1)$):} Then $A - X \ge 3^v - 4$, while $s_3(X) \le 2\,\operatorname{digits}_3(X) \le 2\,\operatorname{digits}_3(K!)$. For $K \in \{9,\dots,14\}$, direct check gives $2\operatorname{digits}_3(K!) + 4 < 3^{v_3(K!)}$ (e.g., at $K = 9$: $2 \cdot 12 + 4 = 28 < 81 = 3^4$). For all $K \ge 15$, elementary induction gives $K! < 3^{K^2}$ (so $\operatorname{digits}_3(K!) \le K^2$), $v_3(K!) \ge \lfloor K/3 \rfloor + 1$, and $2 K^2 + 4 < 3^{\lfloor K/3 \rfloor + 1}$, whence $s_3(X) - s_3(A) \le 2\operatorname{digits}_3(K!) < 3^v - 4 \le A - X$.
+\end{itemize}
+Both cases are formally proved for all $K \ge 9$ in Lean (\code{thm13\_all\_K\_ge\_9\_infinite\_uniqueness}).
+
+For~(3), at $M = 1$ we have $48(1) - 4 - 6 = 38 > 34 = 42(1) - 4 - \kappa_3(23,3,3,3,5) > 20$. For $M \ge 2$, $\kappa_3(M) \le \kappa_3^{\mathrm{pure}}(M) < 6M$ (checked directly for $M \in \{2,3,4,5\}$, and for $M \ge 6$ since $24M < 3^M \implies s_3(6M-1), s_3(24M-1) \le 2M \implies 2\kappa_3^{\mathrm{pure}}(M) \le 10M < 12M$; Lean \code{thm13}), so $48M - 4 - \kappa_3(M) > 42M - 4 \ge E_3(Y; M)$ for every $Y \notin \{Y_+, Y_-\}$.
+\end{proof}
+
+\subsection{Universal \texorpdfstring{$2$}{2}-adic Frobenius--Kummer sharpening and completion of Theorem~\ref{thm:main-kummer}}\label{subsec:frob-p2}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main-kummer}]
+\emph{3-adic part:} By Lemma~\ref{lem:rank1-collapse}(2) and Proposition~\ref{prop:all-k-infinite}(3), every basis $Y \notin \{Y_+, Y_-\}$ has $v_3(\operatorname{Term}_Y) \ge -(42M-4) > -(48M - 4 - \kappa_3(M))$ for $M \ge 2$ (and $\ge -34 > -38$ at $M = 1$), while $Y_+$ and $Y_-$ satisfy $v_3(\operatorname{Term}_{Y_\pm}) \ge -(48M - 4 - \kappa_3(M))$. Whenever condition~\eqref{eq:legendre-cond} holds ($K \in \{5,6,7\}$ or $K \ge 9$), Lemma~\ref{lem:legendre-crit} shows that every $\mathbf{b} \ne \mathbf{0}$ term in $G_{Y_\pm,3}(u;c)$ has $3$-adic valuation strictly greater than $\kappa_3^{\mathrm{pure}}(M)$. By Lemma~\ref{lem:rank1-collapse}(3) (noting $u_{\det}(Y_\pm) = 1$),
+\[
+3^{48M - 4 - \kappa_3^{\mathrm{pure}}(M)} \operatorname{Term}_{Y_\pm} \;\equiv\; +\mu_3(M) \pmod{3\calO}.
+\]
+Summing $Y_+ + Y_-$ gives $2\mu_3(M) \not\equiv 0 \pmod 3$, and by the ultrametric inequality all other bases in $\calB_{\mathrm{act}}(\mathfrak{c})$ have strictly higher $3$-adic valuation. Since $I_{K,4} \in \Q$, this proves \eqref{eq:exact-v3-law} and \eqref{eq:exact-mod3-residue} unconditionally! At $K = 8$, Proposition~\ref{prop:all-k-infinite}(2) gives $\kappa_3(336) = 23$ and $v_3(\denom(I_{8,4})) \le 16{,}101$.
+
+\emph{2-adic Frobenius--Kummer sharpening:} Let $Y$ be any of the $384$ bases in the leading $2$-adic stratum ($|\det A_Y| = 2$, $|w_{\mathrm{opp}}| = 3$, $E_2(Y; M) = 180M - 4$). Let $L_Y(u) = \sum_{i \in \operatorname{supp}(u_Y)} u_i$. As in Lemma~\ref{lem:rank1-collapse}(1), the numerator $(4\theta_Y(c) + \sum (4 A_Y^{-1} x_4)_i u_i)^N$ and every $e_{Y,B} = 1$ factor $(1 - \alpha_B(u))^{-\beta_B}$ lie in $\calO[[L_Y(u), 2u_1, \dots, 2u_5]]$. Meanwhile, every $e_{Y,B} = 0$ \emph{subset} column $B \notin Y$ has even multiplicity $\beta_B \in \{4M, 6M, 24M\}$; writing $\beta_B = 2q$ and expanding $(1 - \alpha_B(u))^{-2q} = (1 - \alpha_B(u)^2 - 2\alpha_B(u) + 2\alpha_B(u)^2)^{-q}$ places every such factor inside $\calO[[u_1^2, \dots, u_5^2,\, 2u_1, \dots, 2u_5]]$.
+
+We now apply the universal $2$-adic Kummer carry lower bound: for any integers $a_1, a_2, a_3, a_4 \ge 0$ with $r \coloneqq \sum_{i=1}^4 (a_i \bmod 2)$ odd entries, writing $a_i = 2 c_i + (a_i \bmod 2)$ and using $s_2(x + y) \le s_2(x) + s_2(y)$ gives
+\begin{equation}\label{eq:kummer2-carry}
+v_2\!\left(\binom{a_1+a_2+a_3+a_4}{a_1, a_2, a_3, a_4}\right) = \sum_{i=1}^4 s_2(a_i) - s_2\!\left(\sum_{i=1}^4 a_i\right) \ge r - s_2(r),
+\end{equation}
+with $s_2(r) \le 2$ for all $r \in \{0,1,2,3,4\}$ (proved universally in Lean \code{thm11}). By Theorem~\ref{thm:cokernel}(2):
+\begin{itemize}
+\item \emph{Subcase~A ($B_0 \in Y$):} Setting $u_{B_0} = 0$ (since $k_{B_0} = 1 - 1 = 0$) leaves $G_{Y,2}(u;c)|_{u_{B_0}=0} \in \calO[[L_Y(u), u_1^2,\dots,u_4^2, 2u_1,\dots,2u_4]]$ and $4$ odd target exponents $k_i = \beta_i - 1 \in \{4M-1, 6M-1, 24M-1\}$ ($i = 1,2,3,4$). Every monomial contributing to $\prod_{i=1}^4 u_i^{k_i}$ decomposes as $k_i = a_i + 2 d_i + b_i$ with $a_i + b_i$ odd, so $\sum_{i=1}^4 b_i \ge 4 - r$, and by \eqref{eq:kummer2-carry} its $2$-adic valuation is at least $(r - s_2(r)) + (4 - r) = 4 - s_2(r) \ge 4 - 2 = \mathbf{2}$.
+\item \emph{Subcase~B ($B_0 \notin Y$):} Here all $5$ target exponents $k_1,\dots,k_5$ are odd, and the single odd-multiplicity $e=0$ factor is $(1 - \alpha_{B_0}(u))^{-1}$ where $\alpha_{B_0}(u) \equiv \gamma (u_1 \pm u_5) \pmod{2\calO}$ (indexing $\operatorname{supp}(u_Y) = \{1,2,3,4\}$ and off-support $= \{5\}$). Thus $G_{Y,2}(u;c) \in \calO[[L_Y(u), u_1 \pm u_5, u_1^2,\dots,u_5^2, 2u_1,\dots,2u_5]]$. Every contributing monomial decomposes with $a_1 + c_1 + b_1, a_2 + b_2, a_3 + b_3, a_4 + b_4, c_5 + b_5$ all odd, contributing $2$-adic valuation at least
+\[
+(r - s_2(r)) + v_2\!\left(\binom{c_1 + c_5}{c_1}\right) + \sum_{i=1}^5 b_i.
+\]
+If $c_1$ is even, $\sum_{i=1}^4 b_i \ge 4 - r$ gives $\ge 4 - s_2(r) \ge 2$. If $c_1$ is odd and $c_5$ is even, $b_5 \ge 1$ and $\sum_{i=2}^4 b_i + b_1 \ge 3 - r + 2(a_1 \bmod 2)$ gives $\ge 4 - s_2(r) \ge 2$. If both $c_1, c_5$ are odd, then $v_2\binom{c_1+c_5}{c_1} \ge 1$, again giving $\ge 4 - s_2(r) \ge \mathbf{2}$ (all cases formally verified in Lean \code{thm11\_digitSum\_subadditive\_and\_kummer\_two\_adic}).
+\end{itemize}
+Hence every basis in the $180M - 4$ stratum satisfies $v_2(\operatorname{Term}_Y) \ge -(180M - 6)$, while all other strata have $E_2 \le 120M - 1 < 180M - 6$ for all $M \ge 1$. This establishes \eqref{eq:q-v2}. The concrete $K = 5, 6$ prime-count inequalities $2^{1074} 3^{273} < (2^{61}-1)^{25}$, $2^{364} 3^{446} > 10^{322}$, and $2^{174} 3^{38} < (2^{61}-1)^5$ are kernel-certified in Lean (\code{thm04\_k5\_k6\_k7\_crt\_prime\_cuts}).
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_kummer_padic_condorcet_v2.png}
+\caption{Main quantitative results of version~2. (a) $K=6$ denominator exponent compression from simplex $12^{719}$ ($43$ primes) through v1 ($26$ primes) to v2 ($2^{1074} 3^{273}$, $25$ primes), closing the $3$-adic gap to zero ($273 = 273$). (b) Exact Rank-1 Kummer $3$-adic gain $\kappa_3(K)$ for $K = 5\dots 15$, showing strict $b=0$ uniqueness for all $K \ne 8$ and the unique Legendre boundary tie at $K=8$. (c) $K=5$ $3$-adic orbit separation ($Y_\pm$ isolated at $38 > 34 > 20$) and zero-gap Kummer attainment on the independent 4D Cauchy profiles $\boldsymbol{\beta}_{\mathrm{tier}}$ ($5 = 6-1$) and $\boldsymbol{\beta}_{\mathrm{asym}}$ ($2 = 2-0$). (d) Distribution of active-basis cardinalities across all $3{,}840$ signed perturbations and summary of multi-opponent prime suppression.}
+\label{fig:main-v2}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Unconditional all-$K$ $3$-adic valuation law (Theorem~\ref{thm:main-kummer}) for $K = 5 \dots 12$. For every $K \ne 8$, strict $b=0$ uniqueness holds and $v_3(\denom(I_{K,4}))$ is \emph{exact}; for $K = 8$, $16{,}101$ is an unconditional upper bound.}
+\label{tab:all-k-v3}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+$K$ & $M = K!/120$ & $48M-4$ & $\kappa_3(K)$ & Strict $b{=}0$ & $v_3(\denom(I_{K,4}))$ & Lead $\bmod 3$ & Status \\
+\midrule
+$5$ & $1$ & $44$ & $6$ & Yes & $\mathbf{38}$ & $1$ & Exact (matches $I_{5,4}$) \\
+$6$ & $6$ & $284$ & $11$ & Yes & $\mathbf{273}$ & $2$ & Exact (blind match $I_{6,4}$) \\
+$7$ & $42$ & $2{,}012$ & $9$ & Yes & $\mathbf{2{,}003}$ & $2$ & Exact (new prediction) \\
+$8$ & $336$ & $16{,}124$ & $23$ & Tie ($B{=}5$) & $\le 16{,}101$ & --- & Upper bound ($3^4\!\cdot\!199$) \\
+$9$ & $3{,}024$ & $145{,}148$ & $31$ & Yes & $\mathbf{145{,}117}$ & $\not\equiv 0$ & Exact (infinite law) \\
+$10$ & $30{,}240$ & $1{,}451{,}516$ & $31$ & Yes & $\mathbf{1{,}451{,}485}$ & $\not\equiv 0$ & Exact (infinite law) \\
+$11$ & $332{,}640$ & $15{,}966{,}716$ & $35$ & Yes & $\mathbf{15{,}966{,}681}$ & $\not\equiv 0$ & Exact (infinite law) \\
+$12$ & $3{,}991{,}680$ & $191{,}600{,}636$ & $33$ & Yes & $\mathbf{191{,}600{,}603}$ & $\not\equiv 0$ & Exact (infinite law) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Progression of universal $I_{K,4}$ denominator bounds at $K = 5$ and $K = 6$: Simplex $12^{K!-1}$ \cite{DumitruIchim2026}, version~1 per-basis $2^{180M-4} 3^{48M-4}$, and version~2 Kummer-sharpened $2^{180M-6} 3^{48M-4-\kappa_3(M)}$ (using $61$-bit CRT primes $\le 2^{61}-1$).}
+\label{tab:bound-progression}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Metric & \multicolumn{3}{c}{$K = 5$ ($M = 1$)} & \multicolumn{3}{c}{$K = 6$ ($M = 6$)} \\
+\cmidrule(lr){2-4} \cmidrule(lr){5-7}
+ & Simplex & v1 & \textbf{v2 Kummer} & Simplex & v1 & \textbf{v2 Kummer} \\
+\midrule
+Exponent pair $(e_2, e_3)$ & $(238, 119)$ & $(176, 44)$ & $\mathbf{(174, 38)}$ & $(1438, 719)$ & $(1076, 284)$ & $\mathbf{(1074, 273)}$ \\
+Margin $(\Delta_2, \Delta_3)$ to true & $(69, 81)$ & $(7, 6)$ & $\mathbf{(5, 0)}$ & $(373, 446)$ & $(11, 11)$ & $\mathbf{(9, 0)}$ \\
+$61$-bit CRT primes required & $9$ & $5$ & $\mathbf{5}$ & $43$ & $26$ & $\mathbf{25}$ \\
+Divisor grid $(e_2+1)(e_3+1)$ & $28{,}680$ & $7{,}965$ & $\mathbf{6{,}825}$ & $1{,}036{,}080$ & $306{,}945$ & $\mathbf{294{,}550}$ \\
+Compression vs.\ simplex & $1\times$ & $>10^{54}\times$ & $\mathbf{>10^{58}\times}$ & $1\times$ & $>10^{316}\times$ & $\mathbf{>10^{322}\times}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Independent 4D Cauchy Residue Verification and Multi-Opponent Suppression}\label{sec:cauchy-multi}
+
+\subsection{100\% independent 4D Cauchy residue integration in \texorpdfstring{$\Q(i)$}{Q(i)}}\label{subsec:cauchy-4d}
+
+To test Theorem~\ref{thm:coalesced-xu} and Lemma~\ref{lem:rank1-collapse} without any circularity (no Laurent--Xu bases, no shifts, no chambers, and no external preprints), we evaluate $I(\boldsymbol{\beta})$ independently for $S_4 \times \Z_2$-symmetric Dirichlet profiles via exact $4$-dimensional Fourier--Cauchy residues. Let $X_A \sim \mathrm{Gamma}(\beta_A, 1)$ be independent ($A \subseteq \{1,2,3,4\}$) with $\beta_{A^c} = \beta_A$. Pairing each subset $A$ ($4 \notin A$, indexed by $m \in \{0,\dots,7\}$) with $A^c$ produces $8$ independent bilateral Gamma variables $D_m = X_{A^c} - X_A$ with characteristic function $\phi_m(t) = (1 + t^2)^{-\beta_m}$. The pairwise margins $S_j = \sum_{m=0}^7 \varepsilon_{m,j} D_m$ ($\varepsilon_{m,j} \in \{\pm 1\}$) have joint characteristic function
+\[
+\Phi(w_1, w_2, w_3, w_4) = \prod_{m=0}^{7} \left(1 + \Bigl(\sum_{j=1}^4 \varepsilon_{m,j} w_j\Bigr)^2\right)^{-\beta_m} \in L^1(\R^4).
+\]
+By $S_4 \times \Z_2$ symmetry, $I(\boldsymbol{\beta}) = \tfrac{1}{16}(1 + 6 s_2(\boldsymbol{\beta}) + s_4(\boldsymbol{\beta}))$, where $s_2$ is computed by exact $1$-dimensional Laplace convolution and $s_4$ equals the iterated principal-value integral
+\begin{equation}\label{eq:cauchy-4d}
+s_4(\boldsymbol{\beta}) = \mathbb{E}\!\left[\prod_{j=1}^4 \sgn(S_j)\right] = \frac{1}{(\pi i)^4} \operatorname{PV} \int_{\R^4} \frac{\Phi(w_1, w_2, w_3, w_4)}{w_1 w_2 w_3 w_4}\,dw_1 dw_2 dw_3 dw_4.
+\end{equation}
+Because every factor splits linearly over $\Q(i)$ as $(L_m(w) + i)^{-\beta_m}(L_m(w) - i)^{-\beta_m}$, applying the $1$-dimensional Cauchy operator $T_w[F] = 2\sum_{\operatorname{Im}(p)>0}\operatorname{Res}_{w=p}(F/w) + \sum_{\operatorname{Im}(p)=0}\operatorname{Res}_{w=p}(F/w)$ successively in $w_4, w_3, w_2, w_1$ preserves linear factors with rational coefficients and purely imaginary shifts, evaluating $s_4(\boldsymbol{\beta}) \in \Q$ in exact zero-float $\Q(i)$ arithmetic.
+
+\begin{proposition}[Independent 4D Cauchy validation on three profiles]\label{prop:cauchy-three}
+Evaluating \eqref{eq:cauchy-4d} in exact $\Q(i)$ arithmetic and cross-checking against coalesced Laurent--Xu \eqref{eq:coalesced-sum} across two shifts ($c^{(1)} \ne c^{(2)}$) and two chambers ($\mathrm{lex}$, $816$ bases; $\mathrm{rev}$, $1{,}256$ bases) yields exact identity on all three profiles:
+\begin{enumerate}
+\item $\boldsymbol{\beta}_{\mathrm{unit}} = (1^{20})$ ($N = 15$): $s_2 = 0$, $s_4 = 0$, $I(\boldsymbol{\beta}_{\mathrm{unit}}) = \tfrac{1}{16}$.
+\item $\boldsymbol{\beta}_{\mathrm{asym}} = (2, 1^{14}, 2, 1^4)$ ($N = 17$): $s_2 = \tfrac{1225}{2^{14}}$, $s_4 = \tfrac{14611}{2^{16}\cdot 3^2}$, and
+\[
+I(\boldsymbol{\beta}_{\mathrm{asym}}) = \frac{869{,}035}{2^{20} \cdot 3^2}, \qquad v_3 = 2 = E_3(Y_\pm) - \kappa_3(0,0,0,0,1) \quad (\text{gap } 0).
+\]
+\item $\boldsymbol{\beta}_{\mathrm{tier}}$ (weight $2$ on $|A| \in \{0,1,3,4\}$, weight $1$ on $|A| = 2$; $N = 25$): $s_2 = \tfrac{53361}{2^{20}}$, $s_4 = -\tfrac{30394673}{2^{23}\cdot 3^5}$, and
+\[
+\begin{aligned}
+I(\boldsymbol{\beta}_{\mathrm{tier}}) &= \frac{2{,}630{,}439{,}775}{2^{27} \cdot 3^5}, \\
+E_3(Y_\pm) &= 6,\quad \kappa_3(1,1,1,1,1) = v_3(5!) = 1 \implies v_3 = 5 \quad (\text{gap } 0).
+\end{aligned}
+\]
+\end{enumerate}
+\end{proposition}
+Notice that $\boldsymbol{\beta}_{\mathrm{tier}}$ provides a completely independent, non-trivial confirmation of Lemma~\ref{lem:rank1-collapse}: the baseline bound predicts $E_3 = 6$, the Rank-1 Kummer shift subtracts $\kappa_3(1,1,1,1,1) = 1$, and the independent 4D Cauchy integral produces $v_3 = 5$ with zero gap!
+
+\subsection{Proof of Theorem~\ref{thm:multi-opponent} (multi-opponent classification and tangent-number suppression)}\label{subsec:multi-proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:multi-opponent}]
+\emph{Parts~(1)--(2):} For $m = 2$, Hadamard's bound $(2^d |\det|)^2 \le (d+1)^{d+1}$ for $d \le 2$ gives $|\det| \le 1$, so $\mathbf{M}_2$ is totally unimodular ($16$ nonsingular, $11$ feasible, $3$ strictly interior bases, $E_2 = 6 M_2 - 1$). For $m = 3$, Hadamard's bound for $d \le 3$ gives $|\det| \le 2$, and exhaustive integer enumeration of $\binom{11}{4} = 330$ submatrices gives $208$ unimodular bases plus the two unique $|\det| = 2$ simplices $T_+ = \{\{1\},\{2\},\{3\},\{1,2,3\}\}$ and $T_- = \{\emptyset,\{1,2\},\{1,3\},\{2,3\}\}$ (both strictly interior with $A_{T_\pm}^{-1} x_3 = (\tfrac{1}{4},\tfrac{1}{4},\tfrac{1}{4},\tfrac{1}{4})^T$, $E_2 = 36 M_3 - 4$; Lean \code{thm18\_m3\_two\_det2\_bases\_and\_m2\_unimodular}). For $m = 5$, transforming a $6\times 6$ $\{0,1\}$-matrix with top row all~$1$s to a $6\times 6$ $\{\pm 1\}$-matrix multiplies $|\det|$ by $2^5 = 32$; by Ehlich's theorem \cite{Ehlich1964}, the maximum $\{\pm 1\}$ determinant of order~$6$ is $160 = 32 \cdot 5$, proving $|\det A_Y| \le 5$. Direct $6\times 6$ determinant and inverse verification (Lean \code{thm17\_m5\_explicit\_det5\_interior\_basis}) certifies that $Y^{(5)} = \{\emptyset, \{1,2\}, \{1,3\}, \{2,3,4\}, \{2,3,5\}, \{1,4,5\}\}$ has $\det A_{Y^{(5)}} = 5$ and $A_{Y^{(5)}} \cdot (1,1,1,2,2,3)^T = 10\, x_5 > 0$.
+
+\emph{Part~(3) (Universal odd-$m$ tangent-number suppression):} Fix $K \ge 2r + 2$ and let $X_1, \dots, X_{K-1}$ be the pairwise margins of $c_0$. By reversal symmetry and $S_{K-1}$ exchangeability, all odd sign moments vanish and every even sign moment $s_{2j} = \mathbb{E}[\prod_{i=1}^{2j} \sgn(X_i)]$ depends only on $j$ ($s_0 = 1$). Expanding $\mathbf{1}_{X_1>0,\dots,X_m>0} = 2^{-m}\prod_{i=1}^m (1 + \sgn(X_i))$ gives
+\[
+2^m I_{K, m} = \sum_{0 \le 2j \le m} \binom{m}{2j} s_{2j} \qquad (0 \le m \le K - 1).
+\]
+Form the formal exponential generating functions $F(t) \coloneqq \sum_{m=0}^{K-1} I_{K,m} \frac{(2t)^m}{m!}$ and $S(t) \coloneqq \sum_{0 \le 2j \le K-1} s_{2j} \frac{t^{2j}}{(2j)!}$ modulo $t^K$. The binomial convolution identity reads $F(t) \equiv e^t S(t) \pmod{t^K}$. Splitting into even and odd parts gives $F_{\mathrm{even}}(t) \equiv \cosh(t)\, S(t)$ and $F_{\mathrm{odd}}(t) \equiv \sinh(t)\, S(t) \equiv \tanh(t)\, F_{\mathrm{even}}(t) \pmod{t^K}$. Substituting the Taylor series $\tanh(t) = \sum_{n=1}^\infty (-1)^{n-1} T_n \frac{t^{2n-1}}{(2n-1)!}$ (where $T_n \in \Z_{>0}$ are the tangent numbers, satisfying $\cosh(t)\tanh(t) = \sinh(t)$) and extracting $[t^{2r+1}/(2r+1)!]$ yields \eqref{eq:tangent-reduction} identically:
+\[
+2^{2r+1} I_{K, 2r+1} = \sum_{j=0}^{r} (-1)^{r-j} \binom{2r+1}{2j} 2^{2j} T_{r-j+1}\, I_{K, 2j}.
+\]
+Because every coefficient on the right-hand side is an integer while the left-hand side multiplies $I_{K, 2r+1}$ only by $2^{2r+1}$, clearing denominators introduces no odd prime factors, so $v_p(\denom(I_{K,2r+1})) \le \max_{1 \le j \le r} v_p(\denom(I_{K,2j}))$ for every odd prime~$p$. For $r = 2$ ($m = 5$), $2 I_{K,5} = 1 - 5 I_{K,2} + 5 I_{K,4}$ (Lean \code{thm16}), and since $5 \nmid \denom(I_{K,2})$ and $5 \nmid \denom(I_{K,4})$ by Theorem~\ref{thm:main-kummer}, we obtain $v_5(\denom(I_{K,5})) = 0$ for every $K \ge 6$.
+\end{proof}
+
+\section{Formal Verification, Scope Transparency, and Reproducibility}\label{sec:verification}
+
+All discrete, matrix-algebraic, and number-theoretic pillars of this paper are independently verified by two zero-float artifacts bundled in the companion MIT repository (\url{https://github.com/lluiseriksson/condorcet-padic-laurent-xu-v2}), while the analytic inverse-Laplace / Dominated Convergence derivation of Theorem~\ref{thm:coalesced-xu} and the formal power-series membership over $\calO \subset \Qpur$ in Lemma~\ref{lem:rank1-collapse} are proved analytically in Sections~\ref{sec:dirichlet-xu}--\ref{sec:kummer}:
+
+\begin{enumerate}
+\item \textbf{Standalone zero-Mathlib Lean~4.36.0 library} (\code{lean/CondorcetPadic/Core.lean}, \code{Cokernel.lean}, \code{Kummer.lean}, \code{MultiOpponent.lean}, \code{lean/AuditAxioms.lean}): compiles cleanly under \code{lake build} with \code{-DwarningAsError=true}, $0$ Mathlib imports, $0$ \code{sorryAx}, $0$ \code{Lean.ofReduceBool}, and $0$ warnings. Exact axiom audit (\code{data/lean\_axioms\_audit.txt}): $4$ strictly zero-axiom theorems (\code{thm01, thm04, thm14, thm15}), $3$ using only \code{[propext]} (\code{thm08, thm17, thm18}), $7$ using \code{[propext, Quot.sound]} (\code{thm02, thm03, thm05, thm09, thm10, thm12, thm16}), and $4$ using \code{[propext, Classical.choice, Quot.sound]} (\code{thm06, thm07, thm11, thm13}). The $18$ public theorems certify:
+  \begin{itemize}
+  \item \code{thm01}--\code{thm05} (\code{Core.lean}): Hadamard/Ehlich inequalities ($m=2..5$), Dirichlet symmetry and sum $120M$, universal all-$M \ge 1$ dominance of $Q_{\mathrm{v2}}$ over $Q_{\mathrm{v1}}$ and $12^{120M-1}$, exact $K=5,6$ CRT prime cuts ($43 \to 26 \to 25$, $>10^{322}\times$), and CRT uniqueness.
+  \item \code{thm06}--\code{thm09} (\code{Cokernel.lean}): matrix-level proofs that $\det_5 A = 0$ over $\Z$ for all low-weight $\F_2$ and zero-opponent $\F_3$ cokernels; exact $5\times 5$ determinant, adjugate, strict interiority, and mod-$3$ rank-$1$ collapse of $Y_\pm$ across all $20$ columns of $\bfM$; cokernel weight sums and universal mod-$3$ prefactor sign $+1$ for all $M$.
+  \item \code{thm10}--\code{thm15} (\code{Kummer.lean}): universal all-$n$ Legendre identities ($p=2,3$); universal $2$-adic digit-sum subadditivity, $r - s_2(r)$ Kummer carry bound, and Subcases~A/B universal lower bound $\ge 2$; universal Legendre strict-uniqueness criterion; infinite $K \ge 9$ proof (Case~1 for all $v \ge 2$, Case~2 for all $K \ge 9$, global $Y_\pm$ dominance for all $M \ge 2$); exact $K=5,6,7$ valuations ($38, 273, 2003$) and $K=8$ boundary tie ($16119 = 81 \cdot 199$); and zero-gap Kummer sharpness on $\boldsymbol{\beta}_{\mathrm{asym}}$ and $\boldsymbol{\beta}_{\mathrm{tier}}$.
+  \item \code{thm16}--\code{thm18} (\code{MultiOpponent.lean}): universal tangent-number sign-moment reductions ($m=1,3,5,7,9$ and $W_6, L_6$); matrix-level $\det_6 = 5$ and strict interiority of $Y^{(5)}$ in $\mathbf{M}_5$; and matrix-level $\det_4 = \pm 2$ and strict interiority of $T_\pm$ in $\mathbf{M}_3$.
+  \end{itemize}
+\item \textbf{AST-audited zero-float Python suite and pytest harness} (\code{scripts/verify\_condorcet\_\allowbreak padic\_v2.py}, \code{tests/test\_condorcet\_padic\_v2.py}, pinned \code{data/verification\_report.json}): audited with $17{,}151$ AST nodes and $(0,0,0)$ float literals, banned CAS imports, or floating-point divisions. It runs $5{,}208$ exact assertions across $5$ suites—including direct $3$-adic evaluation of $Y_\pm$ at $M=1$ across multiple shifts (confirming $v_3 = 6$ and shift-independent residues $2, 2 \mapsto 1 \bmod 3$), direct $2$-adic evaluation across all $13$ feasible $|\det|=2, |w_{\mathrm{opp}}|=3$ basis classes at $M=1$ (all achieving $v_2 \ge 4 > 2$), independent 4D Cauchy residue integration on $\boldsymbol{\beta}_{\mathrm{unit}}, \boldsymbol{\beta}_{\mathrm{asym}}, \boldsymbol{\beta}_{\mathrm{tier}}$ cross-checked against coalesced Laurent--Xu, and a secondary blind cross-check confirming that the external $420$-digit $I_{6,4}$ value from \cite{DumitruIchim2026} satisfies both $v_3 = 273$ and $3^{273} I_{6,4} \equiv 2 \pmod 3$ exactly as predicted by \eqref{eq:exact-mod3-residue}. All $6/6$ adversarial \code{pytest} suites pass.
+\end{enumerate}
+
+\paragraph{Open problems.}
+Two crisp questions remain: (1) Closing the residual $2$-adic gap ($5$ bits at $K = 5$ and $9$ bits at $K = 6$, compared with our direct $M = 1$ computation showing $v_2(2^{176} \operatorname{Term}_Y) \ge 4$ across all $13$ feasible classes) via a fine mod-$4$/mod-$8$ Frobenius--Kummer analysis of the $40$ strictly interior $|\det| = 2$ bases. (2) Determining whether the unique Legendre boundary exception $K = 8$ ($48M - 9 = 3^4 \cdot 199$) still attains $v_3(\denom(I_{8,4})) = 16{,}101$ or experiences cancellation with the $|\mathbf{b}| = 5$ tie terms.
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}

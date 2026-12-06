@@ -1,0 +1,12 @@
+name = "CondorcetPadic"
+defaultTargets = ["CondorcetPadic", "AuditAxioms"]
+
+[[lean_lib]]
+name = "CondorcetPadic"
+srcDir = "lean"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "AuditAxioms"
+srcDir = "lean"
+moreLeanArgs = ["-DwarningAsError=true"]
