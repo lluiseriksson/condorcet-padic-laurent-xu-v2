@@ -421,18 +421,40 @@ theorem thm06_f2_low_weight_cokernel_det_zero (A : Fin 5 → Fin 5 → Int)
 
 /-- Theorem 7 (MATRIX-LEVEL): For ANY 5x5 matrix A whose columns satisfy isM4Col,
     if all 5 columns are orthogonal mod 3 to ANY zero-opponent cokernel pattern (w_4 = 0),
-    then det5 A = 0 over Z! (Covers all 8 support-size 2, 3, 4 orbits up to S_4 & sign.) -/
+    then det5 A = 0 over Z! Covers ALL 15 distinct S_3 x {+-1} orbits (all 40 projective lines
+    in P^3(F_3)) with w_4 = 0. -/
 theorem thm07_f3_zero_opponent_cokernel_det_zero (A : Fin 5 → Fin 5 → Int)
     (hcols : ∀ j : Fin 5, isM4Col (fun r => A r j)) :
+    ((∀ j, A 0 j % 3 = 0) → det5 A = 0) ∧
+    ((∀ j, A 1 j % 3 = 0) → det5 A = 0) ∧
+    ((∀ j, (A 0 j + A 1 j) % 3 = 0) → det5 A = 0) ∧
+    ((∀ j, (A 0 j - A 1 j) % 3 = 0) → det5 A = 0) ∧
     ((∀ j, (A 1 j + A 2 j) % 3 = 0) → det5 A = 0) ∧
     ((∀ j, (A 1 j - A 2 j) % 3 = 0) → det5 A = 0) ∧
+    ((∀ j, (A 0 j + A 1 j + A 2 j) % 3 = 0) → det5 A = 0) ∧
+    ((∀ j, (A 0 j + A 1 j - A 2 j) % 3 = 0) → det5 A = 0) ∧
+    ((∀ j, (-A 0 j + A 1 j + A 2 j) % 3 = 0) → det5 A = 0) ∧
     ((∀ j, (A 1 j + A 2 j - A 3 j) % 3 = 0) → det5 A = 0) ∧
     ((∀ j, (A 1 j + A 2 j + A 3 j) % 3 = 0) → det5 A = 0) ∧
     ((∀ j, (A 0 j + A 1 j - A 2 j - A 3 j) % 3 = 0) → det5 A = 0) ∧
     ((∀ j, (A 0 j + A 1 j + A 2 j + A 3 j) % 3 = 0) → det5 A = 0) ∧
     ((∀ j, (-A 0 j + A 1 j + A 2 j + A 3 j) % 3 = 0) → det5 A = 0) ∧
     ((∀ j, (A 0 j + A 1 j + A 2 j - A 3 j) % 3 = 0) → det5 A = 0) := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · intro h; apply det5_row0_lin_dep A 1 0 0 0 0 (by decide); intro j
+    have ⟨hb, _⟩ := hcols j; dsimp only at hb
+    rcases int_zero_or_one (hb 0).1 (hb 0).2 with h0 | h0 <;> (have := h j; omega)
+  · intro h; apply det5_zero_row1 A; intro j
+    have ⟨hb, _⟩ := hcols j; dsimp only at hb
+    rcases int_zero_or_one (hb 1).1 (hb 1).2 with h1 | h1 <;> (have := h j; omega)
+  · intro h; apply det5_zero_row1 A; intro j
+    have ⟨hb, _⟩ := hcols j; dsimp only at hb
+    rcases int_zero_or_one (hb 0).1 (hb 0).2 with h0 | h0 <;>
+    rcases int_zero_or_one (hb 1).1 (hb 1).2 with h1 | h1 <;> (have := h j; omega)
+  · intro h; apply det5_row0_lin_dep A 1 1 0 0 0 (by decide); intro j
+    have ⟨hb, _⟩ := hcols j; dsimp only at hb
+    rcases int_zero_or_one (hb 0).1 (hb 0).2 with h0 | h0 <;>
+    rcases int_zero_or_one (hb 1).1 (hb 1).2 with h1 | h1 <;> (have := h j; omega)
   · intro h; apply det5_zero_row1 A; intro j
     have ⟨hb, _⟩ := hcols j; dsimp only at hb
     rcases int_zero_or_one (hb 1).1 (hb 1).2 with h1 | h1 <;>
@@ -441,6 +463,36 @@ theorem thm07_f3_zero_opponent_cokernel_det_zero (A : Fin 5 → Fin 5 → Int)
     have ⟨hb, _⟩ := hcols j; dsimp only at hb
     rcases int_zero_or_one (hb 1).1 (hb 1).2 with h1 | h1 <;>
     rcases int_zero_or_one (hb 2).1 (hb 2).2 with h2 | h2 <;> (have := h j; omega)
+  · intro h; apply det5_eq_12 A; intro j
+    have ⟨hb, hslk⟩ := hcols j; dsimp only at hb hslk
+    rcases int_zero_or_one (hb 0).1 (hb 0).2 with h0 | h0 <;>
+    rcases int_zero_or_one (hb 1).1 (hb 1).2 with h1 | h1 <;>
+    rcases int_zero_or_one (hb 2).1 (hb 2).2 with h2 | h2
+    all_goals
+      have hj := h j; have hb3 := (hb 3).1; have hb4 := (hb 4).1
+      by_cases hz : A 0 j = 0
+      · have hs := hslk hz; omega
+      · omega
+  · intro h; apply det5_zero_row1 A; intro j
+    have ⟨hb, hslk⟩ := hcols j; dsimp only at hb hslk
+    rcases int_zero_or_one (hb 0).1 (hb 0).2 with h0 | h0 <;>
+    rcases int_zero_or_one (hb 1).1 (hb 1).2 with h1 | h1 <;>
+    rcases int_zero_or_one (hb 2).1 (hb 2).2 with h2 | h2
+    all_goals
+      have hj := h j; have hb3 := (hb 3).1; have hb4 := (hb 4).1
+      by_cases hz : A 0 j = 0
+      · have hs := hslk hz; omega
+      · omega
+  · intro h; apply det5_row0_lin_dep A 1 1 1 0 0 (by decide); intro j
+    have ⟨hb, hslk⟩ := hcols j; dsimp only at hb hslk
+    rcases int_zero_or_one (hb 0).1 (hb 0).2 with h0 | h0 <;>
+    rcases int_zero_or_one (hb 1).1 (hb 1).2 with h1 | h1 <;>
+    rcases int_zero_or_one (hb 2).1 (hb 2).2 with h2 | h2
+    all_goals
+      have hj := h j; have hb3 := (hb 3).1; have hb4 := (hb 4).1
+      by_cases hz : A 0 j = 0
+      · have hs := hslk hz; omega
+      · omega
   · intro h; apply det5_row3_eq_row1_add_row2 A; intro j
     have ⟨hb, _⟩ := hcols j; dsimp only at hb
     rcases int_zero_or_one (hb 1).1 (hb 1).2 with h1 | h1 <;>

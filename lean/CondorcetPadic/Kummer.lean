@@ -249,78 +249,131 @@ private theorem kummer2_general_lower (a1 a2 a3 a4 : Nat) :
   rw [hsum]
   omega
 
-/-- Theorem 11: Universal 2-adic Frobenius-Kummer theorem:
+private theorem odd_add_ge (x y : Nat) (h : (x + y) % 2 = 1) : 1 - x % 2 ≤ y := by
+  omega
+
+private theorem odd_add_ge_c1 (a1 c1 y : Nat) (h : (a1 + c1 + y) % 2 = 1) (hc : c1 % 2 = 0) :
+    1 - a1 % 2 ≤ y := by
+  omega
+
+private theorem hcarry_r_bound (r : Nat) (hr : r ≤ 4) :
+    (r ≥ 2 → 1 ≤ r - digitSum 2 r) ∧ (r = 4 → 3 ≤ r - digitSum 2 r) := by
+  have hcases : r = 0 ∨ r = 1 ∨ r = 2 ∨ r = 3 ∨ r = 4 := by omega
+  rcases hcases with he | he | he | he | he <;> subst he <;> decide
+
+private theorem subcaseB_core (a1 a2 a3 a4 c1 c5 Bin b5 Ein E5 : Nat)
+    (hpar234 : 3 - (a2 % 2 + a3 % 2 + a4 % 2) ≤ Bin + 2 * Ein + E5)
+    (hpar1234 : c1 % 2 = 0 → 4 - (a1 % 2 + a2 % 2 + a3 % 2 + a4 % 2) ≤ Bin + 2 * Ein + E5)
+    (hpar5 : 1 - c5 % 2 ≤ b5 + E5) :
+    2 ≤ (digitSum 2 a1 + digitSum 2 a2 + digitSum 2 a3 + digitSum 2 a4 - digitSum 2 (a1 + a2 + a3 + a4))
+        + (digitSum 2 c1 + digitSum 2 c5 - digitSum 2 (c1 + c5))
+        + (Bin + b5 + (Ein + E5)) := by
+  have hk := kummer2_general_lower a1 a2 a3 a4
+  have hr := hcarry_r_bound (a1 % 2 + a2 % 2 + a3 % 2 + a4 % 2) (by omega)
+  by_cases hbe2 : 2 ≤ Bin + b5 + (Ein + E5)
+  · omega
+  · by_cases hq1 : c1 % 2 = 0
+    · have hp := hpar1234 hq1
+      by_cases hbe0 : Bin + b5 + (Ein + E5) = 0
+      · have hreq4 : a1 % 2 + a2 % 2 + a3 % 2 + a4 % 2 = 4 := by omega
+        have h3 := hr.2 hreq4
+        omega
+      · have hrge2 : a1 % 2 + a2 % 2 + a3 % 2 + a4 % 2 ≥ 2 := by omega
+        have h1c := hr.1 hrge2
+        omega
+    · have hc1 : c1 % 2 = 1 := by omega
+      by_cases hq5 : c5 % 2 = 0
+      · have hb5' : 1 ≤ b5 + E5 := by omega
+        have hrge2 : a1 % 2 + a2 % 2 + a3 % 2 + a4 % 2 ≥ 2 := by omega
+        have h1c := hr.1 hrge2
+        omega
+      · have hc5 : c5 % 2 = 1 := by omega
+        have hcarry : digitSum 2 (c1 + c5) + 1 ≤ digitSum 2 c1 + digitSum 2 c5 := by
+          have := kummer2_two_odd (c1 / 2) (c5 / 2)
+          have e1 : 2 * (c1 / 2) + 1 = c1 := by omega
+          have e5 : 2 * (c5 / 2) + 1 = c5 := by omega
+          rw [e1, e5] at this; exact this
+        by_cases hbe0 : Bin + b5 + (Ein + E5) = 0
+        · have hrge2 : a1 % 2 + a2 % 2 + a3 % 2 + a4 % 2 ≥ 2 := by omega
+          have h1c := hr.1 hrge2
+          omega
+        · omega
+
+/-- Theorem 11: Universal 2-adic Frobenius-Kummer theorem INCLUDING quadratic cross-term
+    generators 2*u_i*u_j from (1 - alpha_B(u))^{-2q}:
     (1) Subadditivity digitSum 2 (x + y) <= digitSum 2 x + digitSum 2 y;
     (2) For ANY a1, a2, a3, a4 : Nat with r = sum (a_i % 2), the 2-adic multinomial carry
         count satisfies v_2 >= r - digitSum 2 r (giving >= 3 for 4 odd, >= 1 for 2 or 3 odd);
-    (3) Subcase A universal lower bound >= 2 across all a1..a4, b1..b4 with a_i + b_i odd;
-    (4) Subcase B universal lower bound >= 2 across all a1..a4, c1, c5, b1..b5 with
-        a1+c1+b1, a2+b2, a3+b3, a4+b4, c5+b5 all odd! -/
+    (3) Subcase A universal lower bound >= 2 across ALL a1..a4, b1..b4, and ALL 6 cross-term
+        counts e12, e13, e14, e23, e24, e34 : Nat with each a_i + b_i + e_i odd;
+    (4) Subcase B universal lower bound >= 2 across ALL a1..a4, c1, c5, b1..b5, and ALL 10
+        cross-term counts e12..e45 : Nat with a1+c1+b1+e1, a2+b2+e2, a3+b3+e3, a4+b4+e4,
+        c5+b5+e5 all odd! -/
 theorem thm11_digitSum_subadditive_and_kummer_two_adic :
     (∀ x y : Nat, digitSum 2 (x + y) ≤ digitSum 2 x + digitSum 2 y) ∧
     (∀ a1 a2 a3 a4 : Nat,
       let r := a1 % 2 + a2 % 2 + a3 % 2 + a4 % 2
       digitSum 2 (a1 + a2 + a3 + a4) + (r - digitSum 2 r) ≤
       digitSum 2 a1 + digitSum 2 a2 + digitSum 2 a3 + digitSum 2 a4) ∧
-    (∀ a1 a2 a3 a4 b1 b2 b3 b4 : Nat,
-      (a1 + b1) % 2 = 1 → (a2 + b2) % 2 = 1 → (a3 + b3) % 2 = 1 → (a4 + b4) % 2 = 1 →
+    (∀ a1 a2 a3 a4 b1 b2 b3 b4 e12 e13 e14 e23 e24 e34 : Nat,
+      (a1 + (b1 + e12 + e13 + e14)) % 2 = 1 →
+      (a2 + (b2 + e12 + e23 + e24)) % 2 = 1 →
+      (a3 + (b3 + e13 + e23 + e34)) % 2 = 1 →
+      (a4 + (b4 + e14 + e24 + e34)) % 2 = 1 →
       2 ≤ (digitSum 2 a1 + digitSum 2 a2 + digitSum 2 a3 + digitSum 2 a4 - digitSum 2 (a1 + a2 + a3 + a4))
-          + b1 + b2 + b3 + b4) ∧
-    (∀ a1 a2 a3 a4 c1 c5 b1 b2 b3 b4 b5 : Nat,
-      (a1 + c1 + b1) % 2 = 1 → (a2 + b2) % 2 = 1 → (a3 + b3) % 2 = 1 →
-      (a4 + b4) % 2 = 1 → (c5 + b5) % 2 = 1 →
+          + (b1 + b2 + b3 + b4) + (e12 + e13 + e14 + e23 + e24 + e34)) ∧
+    (∀ a1 a2 a3 a4 c1 c5 b1 b2 b3 b4 b5 e12 e13 e14 e15 e23 e24 e25 e34 e35 e45 : Nat,
+      (a1 + c1 + (b1 + e12 + e13 + e14 + e15)) % 2 = 1 →
+      (a2 + (b2 + e12 + e23 + e24 + e25)) % 2 = 1 →
+      (a3 + (b3 + e13 + e23 + e34 + e35)) % 2 = 1 →
+      (a4 + (b4 + e14 + e24 + e34 + e45)) % 2 = 1 →
+      (c5 + (b5 + e15 + e25 + e35 + e45)) % 2 = 1 →
       2 ≤ (digitSum 2 a1 + digitSum 2 a2 + digitSum 2 a3 + digitSum 2 a4 - digitSum 2 (a1 + a2 + a3 + a4))
           + (digitSum 2 c1 + digitSum 2 c5 - digitSum 2 (c1 + c5))
-          + b1 + b2 + b3 + b4 + b5) := by
+          + (b1 + b2 + b3 + b4 + b5)
+          + (e12 + e13 + e14 + e15 + e23 + e24 + e25 + e34 + e35 + e45)) := by
   refine ⟨digitSum2_add_le, kummer2_general_lower, ?_, ?_⟩
-  · intro a1 a2 a3 a4 b1 b2 b3 b4 h1 h2 h3 h4
-    have hk := kummer2_general_lower a1 a2 a3 a4
-    have hds : digitSum 2 (a1 % 2 + a2 % 2 + a3 % 2 + a4 % 2) ≤ 2 := by
-      have hcases : (a1 % 2 + a2 % 2 + a3 % 2 + a4 % 2) = 0 ∨
-                    (a1 % 2 + a2 % 2 + a3 % 2 + a4 % 2) = 1 ∨
-                    (a1 % 2 + a2 % 2 + a3 % 2 + a4 % 2) = 2 ∨
-                    (a1 % 2 + a2 % 2 + a3 % 2 + a4 % 2) = 3 ∨
-                    (a1 % 2 + a2 % 2 + a3 % 2 + a4 % 2) = 4 := by omega
-      rcases hcases with he | he | he | he | he <;> rw [he] <;> decide
-    have hb1 : 1 - a1 % 2 ≤ b1 := by omega
-    have hb2 : 1 - a2 % 2 ≤ b2 := by omega
-    have hb3 : 1 - a3 % 2 ≤ b3 := by omega
-    have hb4 : 1 - a4 % 2 ≤ b4 := by omega
-    omega
-  · intro a1 a2 a3 a4 c1 c5 b1 b2 b3 b4 b5 h1 h2 h3 h4 h5
-    have hk := kummer2_general_lower a1 a2 a3 a4
-    have hc_odd : c1 % 2 = 1 → c5 % 2 = 1 → digitSum 2 (c1 + c5) + 1 ≤ digitSum 2 c1 + digitSum 2 c5 := by
-      intro hc1 hc5
-      have := kummer2_two_odd (c1 / 2) (c5 / 2)
-      have e1 : 2 * (c1 / 2) + 1 = c1 := by omega
-      have e5 : 2 * (c5 / 2) + 1 = c5 := by omega
-      rw [e1, e5] at this; exact this
-    have hds : digitSum 2 (a1 % 2 + a2 % 2 + a3 % 2 + a4 % 2) ≤ 2 := by
-      have hcases : (a1 % 2 + a2 % 2 + a3 % 2 + a4 % 2) = 0 ∨
-                    (a1 % 2 + a2 % 2 + a3 % 2 + a4 % 2) = 1 ∨
-                    (a1 % 2 + a2 % 2 + a3 % 2 + a4 % 2) = 2 ∨
-                    (a1 % 2 + a2 % 2 + a3 % 2 + a4 % 2) = 3 ∨
-                    (a1 % 2 + a2 % 2 + a3 % 2 + a4 % 2) = 4 := by omega
-      rcases hcases with he | he | he | he | he <;> rw [he] <;> decide
-    have hb2 : 1 - a2 % 2 ≤ b2 := by omega
-    have hb3 : 1 - a3 % 2 ≤ b3 := by omega
-    have hb4 : 1 - a4 % 2 ≤ b4 := by omega
-    by_cases hq1 : c1 % 2 = 0
-    · have hb1 : 1 - a1 % 2 ≤ b1 := by omega
+  · intro a1 a2 a3 a4 b1 b2 b3 b4 e12 e13 e14 e23 e24 e34 h1 h2 h3 h4
+    have hb1 := odd_add_ge a1 (b1 + e12 + e13 + e14) h1
+    have hb2 := odd_add_ge a2 (b2 + e12 + e23 + e24) h2
+    have hb3 := odd_add_ge a3 (b3 + e13 + e23 + e34) h3
+    have hb4 := odd_add_ge a4 (b4 + e14 + e24 + e34) h4
+    let B := b1 + b2 + b3 + b4
+    let E := e12 + e13 + e14 + e23 + e24 + e34
+    let r := a1 % 2 + a2 % 2 + a3 % 2 + a4 % 2
+    have hsum_par : 4 - r ≤ B + 2 * E := by omega
+    have hk : digitSum 2 (a1 + a2 + a3 + a4) + (r - digitSum 2 r) ≤
+        digitSum 2 a1 + digitSum 2 a2 + digitSum 2 a3 + digitSum 2 a4 := kummer2_general_lower a1 a2 a3 a4
+    have hr := hcarry_r_bound r (by omega)
+    by_cases hbe2 : 2 ≤ B + E
+    · omega
+    · by_cases hbe0 : B + E = 0
+      · have hreq4 : r = 4 := by omega
+        have h3 := hr.2 hreq4
+        omega
+      · have hrge2 : r ≥ 2 := by omega
+        have h1c := hr.1 hrge2
+        omega
+  · intro a1 a2 a3 a4 c1 c5 b1 b2 b3 b4 b5 e12 e13 e14 e15 e23 e24 e25 e34 e35 e45 h1 h2 h3 h4 h5
+    have hb2 := odd_add_ge a2 (b2 + e12 + e23 + e24 + e25) h2
+    have hb3 := odd_add_ge a3 (b3 + e13 + e23 + e34 + e35) h3
+    have hb4 := odd_add_ge a4 (b4 + e14 + e24 + e34 + e45) h4
+    have hb5 := odd_add_ge c5 (b5 + e15 + e25 + e35 + e45) h5
+    have hpar234 : 3 - (a2 % 2 + a3 % 2 + a4 % 2) ≤
+        (b1 + b2 + b3 + b4) + 2 * (e12 + e13 + e14 + e23 + e24 + e34) + (e15 + e25 + e35 + e45) := by omega
+    have hpar1234 : c1 % 2 = 0 →
+        4 - (a1 % 2 + a2 % 2 + a3 % 2 + a4 % 2) ≤
+        (b1 + b2 + b3 + b4) + 2 * (e12 + e13 + e14 + e23 + e24 + e34) + (e15 + e25 + e35 + e45) := by
+      intro hc0
+      have hb1 := odd_add_ge_c1 a1 c1 (b1 + e12 + e13 + e14 + e15) h1 hc0
       omega
-    · have hc1 : c1 % 2 = 1 := by omega
-      by_cases hq5 : c5 % 2 = 0
-      · have hb5 : 1 ≤ b5 := by omega
-        by_cases ha1 : a1 % 2 = 0
-        · omega
-        · have hb1 : 1 ≤ b1 := by omega
-          omega
-      · have hc5 : c5 % 2 = 1 := by omega
-        have hcarry := hc_odd hc1 hc5
-        by_cases ha1 : a1 % 2 = 0
-        · omega
-        · have hb1 : 1 ≤ b1 := by omega
-          omega
+    have hsum_be : (b1 + b2 + b3 + b4 + b5) + (e12 + e13 + e14 + e15 + e23 + e24 + e25 + e34 + e35 + e45) =
+        (b1 + b2 + b3 + b4) + b5 + ((e12 + e13 + e14 + e23 + e24 + e34) + (e15 + e25 + e35 + e45)) := by omega
+    rw [Nat.add_assoc _ (b1 + b2 + b3 + b4 + b5), hsum_be]
+    have hb5' : 1 - c5 % 2 ≤ b5 + (e15 + e25 + e35 + e45) := by omega
+    exact subcaseB_core a1 a2 a3 a4 c1 c5
+      (b1 + b2 + b3 + b4) b5 (e12 + e13 + e14 + e23 + e24 + e34) (e15 + e25 + e35 + e45)
+      hpar234 hpar1234 hb5'
 
 private theorem vpFact_mono (p : Nat) (hp : p ≥ 2) {a b : Nat} (h : a ≤ b) :
     vpFact p a ≤ vpFact p b := by

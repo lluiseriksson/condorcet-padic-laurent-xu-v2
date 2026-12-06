@@ -1328,6 +1328,21 @@ def run_verification(
     actual_k6_lead_mod3 = (N_I * pow(2, -1065, 3)) % 3
     chk(actual_k6_lead_mod3 == k_table[1]["lead_mod3"] == 2, "K=6 blind mod-3 leading residue match!")
 
+    # Exact K=5 61-bit CRT prime counts (7 simplex -> 5 v1 -> 4 v2) & compression (> 8.1e57, < 1e58)
+    p61 = (1 << 61) - 1
+    Q_v2_5 = (1 << 174) * (3 ** 38)
+    Q_v1_5 = (1 << 176) * (3 ** 44)
+    Q_simp_5 = 12 ** 119
+    chk(p61 ** 3 < Q_v2_5 < p61 ** 4, "K=5 v2 needs exactly 4 61-bit primes")
+    chk(p61 ** 4 < Q_v1_5 < p61 ** 5, "K=5 v1 needs exactly 5 61-bit primes")
+    chk(p61 ** 6 < Q_simp_5 < p61 ** 7, "K=5 simplex needs exactly 7 61-bit primes")
+    comp_5 = Q_simp_5 // Q_v2_5
+    chk(comp_5 == (1 << 64) * (3 ** 81), "K=5 exact compression ratio")
+    chk(81 * (10 ** 56) < comp_5 < 82 * (10 ** 56), "K=5 compression in (8.1e57, 8.2e57)")
+    # Verify quadratic cross-term witness: [u1*u2](1 - u1 - u2)^{-6} = C(7,2)*2 = 42 == 2 (mod 4)
+    cross_coeff_u1u2 = math.comb(6 + 2 - 1, 2) * math.comb(2, 1)
+    chk(cross_coeff_u1u2 == 42 and cross_coeff_u1u2 % 4 == 2, "2-adic cross-term witness")
+
     ast_nodes, f_cnt, bi_cnt, bc_cnt = ast_audit(pathlib.Path(__file__))
     chk((f_cnt, bi_cnt, bc_cnt) == (0, 0, 0), "AST zero-float audit")
 
@@ -1352,6 +1367,9 @@ def run_verification(
             "K_5_to_15": k_table,
             "M1_Ypm_direct_3adic": ypm_m1_results,
             "M1_det2_13classes_min_v2_gain": det2_min_v2_gain_M1,
+            "K5_bound_v2": "2^174 * 3^38",
+            "K5_crt_61bit_primes": {"simplex": 7, "v1": 5, "v2": 4},
+            "K5_compression_vs_simplex": "2^64 * 3^81 (> 8.1e57, < 10^58)",
             "K6_bound_v2": "2^1074 * 3^273",
             "K6_crt_61bit_primes": {"simplex": 43, "v1": 26, "v2": 25},
             "K6_compression_vs_simplex": "2^364 * 3^446 (> 10^322)",

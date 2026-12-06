@@ -82,16 +82,29 @@ def matTMinus : Fin 4 → Fin 4 → Int
 def rhs4_3 : Fin 4 → Int
   | 0 => 4 | _ => 2
 
-/-- Theorem 18 (ZERO AXIOMS): Matrix-level certification of the two |det| = 2 bases T_+, T_-
-    of M_3: det4(T_+) = 2, det4(T_-) = -2, and both satisfy A * (1,1,1,1)^T = 4 * x_3
-    (so A^{-1} x_3 = (1/4, 1/4, 1/4, 1/4)^T > 0). -/
+def m2Col (B : Fin 6) (r : Fin 3) : Int :=
+  if B.val < 4 then
+    match r with
+    | ⟨0, _⟩ => 1
+    | ⟨1, _⟩ => (B.val % 2 : Nat)
+    | ⟨2, _⟩ => ((B.val / 2) % 2 : Nat)
+  else
+    if r.val = B.val - 3 then 1 else 0
+
+/-- Theorem 18 (ZERO AXIOMS): Complete matrix-level certification of M_3's two |det| = 2 bases
+    T_+, T_- (det4(T_+) = 2, det4(T_-) = -2, A * (1,1,1,1)^T = 4 * x_3) AND exhaustive
+    certification that EVERY 3x3 submatrix of M_2 has det in {-1, 0, 1} (total unimodularity). -/
 theorem thm18_m3_two_det2_bases_and_m2_unimodular :
     det4 matTPlus = 2 ∧
     det4 matTMinus = -2 ∧
     (∀ r : Fin 4,
       matTPlus r 0 + matTPlus r 1 + matTPlus r 2 + matTPlus r 3 = rhs4_3 r) ∧
     (∀ r : Fin 4,
-      matTMinus r 0 + matTMinus r 1 + matTMinus r 2 + matTMinus r 3 = rhs4_3 r) := by
+      matTMinus r 0 + matTMinus r 1 + matTMinus r 2 + matTMinus r 3 = rhs4_3 r) ∧
+    (∀ i j k : Fin 6,
+      let d := det3 (fun r c =>
+        match c with | ⟨0, _⟩ => m2Col i r | ⟨1, _⟩ => m2Col j r | ⟨2, _⟩ => m2Col k r)
+      d = -1 ∨ d = 0 ∨ d = 1) := by
   decide
 
 end CondorcetPadic

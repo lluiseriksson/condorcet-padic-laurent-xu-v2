@@ -4,9 +4,9 @@
     "bad_calls": 0,
     "bad_imports": 0,
     "floats": 0,
-    "nodes": 17151
+    "nodes": 17363
   },
-  "canonical_sha256": "31e7ccea72d023ea980a8f4acffab0dfd2841d59b7f130280e72fad6efd39e3e",
+  "canonical_sha256": "e8cff7be4af14e5406bf689d739c6978e73a8a9b74ae184f47ea6590d0b87d18",
   "independent_4d_cauchy_profiles": {
     "beta_asym": {
       "exact": "869035/9437184",
@@ -42,6 +42,13 @@
     "s2_6_denom_pow2": 701
   },
   "kummer_rank1_law": {
+    "K5_bound_v2": "2^174 * 3^38",
+    "K5_compression_vs_simplex": "2^64 * 3^81 (> 8.1e57, < 10^58)",
+    "K5_crt_61bit_primes": {
+      "simplex": 7,
+      "v1": 5,
+      "v2": 4
+    },
     "K6_blind_mod3_residue_match": 2,
     "K6_bound_v2": "2^1074 * 3^273",
     "K6_compression_vs_simplex": "2^364 * 3^446 (> 10^322)",
@@ -263,6 +270,6 @@
       7936
     ]
   },
-  "total_assertions": 5208,
+  "total_assertions": 5214,
   "version": "v2"
 }

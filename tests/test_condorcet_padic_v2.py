@@ -32,6 +32,7 @@ def test_suite2_live_fast_master_run_and_all_k_kummer_law() -> None:
     assert rep["m4_enumeration"]["feasible"] == 5429
     assert rep["m4_enumeration"]["subcase_A_B"] == {"A_all": 128, "A_feas": 88, "B_all": 256, "B_feas": 192}
     assert rep["m4_enumeration"]["det3_full_support_zero_orth"] == 16
+    assert rep["kummer_rank1_law"]["K5_crt_61bit_primes"] == {"simplex": 7, "v1": 5, "v2": 4}
     assert rep["kummer_rank1_law"]["K6_crt_61bit_primes"] == {"simplex": 43, "v1": 26, "v2": 25}
     assert rep["kummer_rank1_law"]["K6_blind_mod3_residue_match"] == 2
 

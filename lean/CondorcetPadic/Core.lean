@@ -141,9 +141,11 @@ theorem thm03_kummer_bound_dominates_v1_and_simplex (M kappa : Int)
   omega
 
 set_option exponentiation.threshold 2048 in
-/-- Theorem 4 (ZERO AXIOMS): Exact in-kernel K=5, K=6 CRT prime-count cuts and compression:
-    Q_v2(6) = 2^1074 * 3^273 < (2^61 - 1)^25 (cutting from 43 simplex -> 26 v1 -> 25 v2),
-    compression 2^364 * 3^446 > 10^322, and Q_v2(5) = 2^174 * 3^38 < (2^61 - 1)^5. -/
+/-- Theorem 4 (ZERO AXIOMS): Exact in-kernel K=5 and K=6 CRT prime-count cuts and compression:
+    K=6: Q_v2(6) = 2^1074 * 3^273 < (2^61 - 1)^25 (cutting from 43 simplex -> 26 v1 -> 25 v2),
+         compression 2^364 * 3^446 > 10^322;
+    K=5: Q_v2(5) = 2^174 * 3^38 < (2^61 - 1)^4 (cutting from 7 simplex -> 5 v1 -> 4 v2),
+         compression 8 * 10^57 < 2^64 * 3^81 < 10^58. -/
 theorem thm04_k5_k6_k7_crt_prime_cuts :
     let p61 : Nat := (2 ^ 61) - 1
     (1065 ≤ 1074 ∧ 273 = 284 - 11 ∧ 169 ≤ 174 ∧ 38 = 44 - 6) ∧
@@ -152,9 +154,16 @@ theorem thm04_k5_k6_k7_crt_prime_cuts :
     (p61 ^ 25 < 2 ^ 1076 * 3 ^ 284) ∧
     (2 ^ 1076 * 3 ^ 284 < p61 ^ 26) ∧
     (p61 ^ 42 < 12 ^ 719) ∧
+    (12 ^ 719 < p61 ^ 43) ∧
     (10 ^ 322 < 2 ^ 364 * 3 ^ 446) ∧
-    (2 ^ 174 * 3 ^ 38 < p61 ^ 5) ∧
-    (p61 ^ 6 < 12 ^ 119) := by
+    (p61 ^ 3 < 2 ^ 174 * 3 ^ 38) ∧
+    (2 ^ 174 * 3 ^ 38 < p61 ^ 4) ∧
+    (p61 ^ 4 < 2 ^ 176 * 3 ^ 44) ∧
+    (2 ^ 176 * 3 ^ 44 < p61 ^ 5) ∧
+    (p61 ^ 6 < 12 ^ 119) ∧
+    (12 ^ 119 < p61 ^ 7) ∧
+    (8 * 10 ^ 57 < 2 ^ 64 * 3 ^ 81) ∧
+    (2 ^ 64 * 3 ^ 81 < 10 ^ 58) := by
   decide
 
 /-- Theorem 5: Universal CRT rational-reconstruction uniqueness under Q <= M_crt,
